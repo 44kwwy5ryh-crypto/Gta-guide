@@ -131,7 +131,7 @@ def mid(name):
 
 # ---------------------------------------------------------------- catégories
 CATS = [
- ("missions-principales","Missions principales","flag",["Chapitre 1 — Just Like Paradise","Chapitre 2 — Paradise Lost","Chapitre 3 — Tits Ass Drug Money","Chapitre 4 — Vice City, Baby","Chapitre 5 — Top of the World, Ma"]),
+ ("missions-principales","Missions principales","flag",["Chapitre 1 — Just Like Paradise","Chapitre 2 — Paradise Lost","Chapitre 3 — TADM, bienvenue à Vice City","Chapitre 4 — Vice City, baby","Chapitre 5 — Top of the World, Ma"]),
  ("missions-secondaires","Missions secondaires","map-pin",["Port Gellhorn — boulots","Chaînes de missions","Livraisons Moses","Inconnus & excentriques","Tutoriels et tâches"]),
  ("mysteres","Secrets & mystères","eye",["OVNI","Cryptides","Lieux secrets & bunkers","Énigmes & codes","Énigmes non résolues","Rumeurs"]),
  ("easter-eggs","Easter eggs & références","sparkles",["Références à la série","Cinéma & séries","Objets inhabituels"]),
@@ -611,6 +611,7 @@ E("mq-felipe",MQ,"Chapitres suivants","Tuyau d'Andrea (chapitre 4)","Bad Driver!
 E("mq-shayna",MQ,"Chapitres suivants","Appel de Lucia (chapitre 4)","This is a Free Call From…", desc="Répondre et y aller dès l'appel de Lucia.", status="a_verifier", sources=["outputlag-miss"], chapter=4, missable=True, missableCond="Probablement chronométrée.", spoiler=2, kind="missable")
 
 apply_patches()
+apply_french_names()
 
 GUIDE = {
  "schemaVersion": 1,

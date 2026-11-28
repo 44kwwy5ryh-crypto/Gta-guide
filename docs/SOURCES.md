@@ -1,6 +1,6 @@
 # Inventaire des sources
 
-Vérification : 2026-11-28 · 98 sources · contenu 2026.11.28-1
+Vérification : 2026-11-28 · 100 sources · contenu 2026.11.28-1
 
 Accès : toutes les pages ont été consultées via la recherche web et la lecture de pages publiques. Aucune protection contournée, aucun scraping massif, aucune API privée.
 Fiabilité : *haute* = presse établie ou base de référence (GTABase, PowerPyx) ; *moyenne* = guide spécialisé détaillé ; *faible* = site récent ou peu sourcé, utilisé seulement en complément.
@@ -8,6 +8,8 @@ Fiabilité : *haute* = presse établie ou base de référence (GTABase, PowerPyx
 | Source | Type | Fiabilité | Fiches |
 |---|---|---|---|
 | [KeenGamer — liste des armes](https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/) | guide | moyenne | 107 |
+| [Dexerto FR — toutes les missions de GTA 6](https://www.dexerto.fr/gta/toutes-missions-gta-6-1664376/) | presse | haute | 91 |
+| [Red Bull FR — liste complète des missions](https://www.redbull.com/ca-fr/gta-6-liste-complete-des-missions) | presse | haute | 91 |
 | [KeenGamer — walkthrough de tous les chapitres](https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/) | guide | moyenne | 80 |
 | [GTA6Bugs — liste des 55 trophées](https://gta6bugs.com/guides/gta-6-trophy-list) | guide | moyenne | 62 |
 | [Timesaver — trophées (cite PSNProfiles)](https://timesaver.gg/blog/gta-6-trophy-list) | guide | moyenne | 55 |

@@ -4,7 +4,7 @@ import * as EN from './engine.js';
 import { icon } from './icons.js';
 import { LeonidaMap } from './map.js';
 
-export const APP_VERSION = '1.2.0';
+export const APP_VERSION = '1.3.0';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => (s ?? '').toString().replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtDate = d => d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
@@ -161,7 +161,7 @@ views.home = () => {
     <a class="ibtn" href="#/me/stats" aria-label="Mes découvertes">${icon('star')}</a><a class="ibtn" href="#/settings" aria-label="Réglages">${icon('settings')}</a></header>
   <a class="mission" href="#/settings"><small>Chapitre ${S.settings.chapter} · ta prochaine mission</small><b>${esc(next ? EN.missionLabel(next, ctx) : '—')}</b>
     <span class="pills"><span>Jeu ${S.settings.gamePercent} %</span><span>Exploré ${st.percent} %</span></span></a>
-  ${showPnr ? `<a class="alert-card" href="#/entry/mq-fin-ch2">${icon('alert')}<span><b>Avant Checking Out</b><small>Dernière mission du chapitre : prépare 15 000 $ et finis ce qui est manquable.</small></span>${icon('chevron')}</a>` : ''}
+  ${showPnr ? `<a class="alert-card" href="#/entry/mq-fin-ch2">${icon('alert')}<span><b>Avant « Heurts de départ »</b><small>Dernière mission du chapitre : prépare 15 000 $ et finis ce qui est manquable.</small></span>${icon('chevron')}</a>` : ''}
   <h2>À faire maintenant</h2>
   ${todo.length ? `<div class="todos">${todo.map(todoRow).join('')}</div>` : '<p class="empty">Tout est fait pour ton stade de progression 🎉</p>'}
   <a class="more-link" href="#/now">Plus d'idées ${icon('chevron')}</a>
@@ -324,7 +324,7 @@ views.settings = () => {
   return `<h1>Réglages</h1>
   <section class="panel form"><h3>Ma partie</h3>
     <label class="fld">Progression officielle du jeu (%)<input type="number" min="0" max="100" step="0.1" id="sPercent" value="${s.gamePercent}"></label>
-    <label class="fld">Chapitre actuel<select id="sChapter">${S.guide.chapters.map(c => `<option value="${c.number}" ${c.number == s.chapter ? 'selected' : ''}>Chapitre ${c.number}${c.number <= s.chapter || s.spoilerMode === 'libre' ? ' — ' + esc(c.titleEn) : ''}</option>`).join('')}</select></label>
+    <label class="fld">Chapitre actuel<select id="sChapter">${S.guide.chapters.map(c => `<option value="${c.number}" ${c.number == s.chapter ? 'selected' : ''}>Chapitre ${c.number}${c.number <= s.chapter || s.spoilerMode === 'libre' ? ' — ' + esc(c.titleFr || c.titleEn) : ''}</option>`).join('')}</select></label>
     <label class="fld">Dernière mission terminée<select id="sLast"><option value="">Aucune dans ce chapitre</option>${opts.map(([v, l]) => `<option value="${v}" ${v === s.lastMissionId ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
     <label class="fld">Prochaine mission<select id="sNext"><option value="">—</option>${nextOpts.map(([v, l]) => `<option value="${v}" ${v === s.nextMissionId ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
     <label class="fld">Personnage actuel<select id="sChar">${['Jason & Lucia', 'Jason', 'Lucia'].map(c => `<option ${c === s.character ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
