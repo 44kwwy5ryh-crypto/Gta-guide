@@ -44,21 +44,22 @@ const go = async (page, hash) => { await page.goto(BASE + 'index.html' + hash); 
   page.on('dialog', d => { lastDialog = d.message(); d.accept().catch(() => {}); });
   await check('Démarrage de l\'application', async () => {
     await go(page, '#/home');
-    assert(await page.locator('.hero h1').isVisible(), 'titre absent');
-    assert((await page.locator('#nav a').count()) === 5, '5 onglets attendus');
+    assert(await page.locator('.topbar .brand').isVisible(), 'titre absent');
+    assert((await page.locator('#nav a').count()) === 3, '3 onglets attendus');
   });
-  await check('Initialisation : 37 %, chapitre 2, prochaine = Afternoon Delight', async () => {
+  await check('Initialisation : 37 %, chapitre 2, prochaine = Afternoon Delight, checklist', async () => {
     const t = await page.locator('#main').innerText();
-    assert(t.includes('37%'), '37 %'); assert(t.includes('Afternoon Delight'), 'prochaine mission'); assert(t.includes('Coffee Break'), 'dernière mission');
+    assert(t.includes('Jeu 37 %'), '37 %'); assert(t.includes('Afternoon Delight'), 'prochaine mission'); assert(t.includes('Chapitre 2'), 'chapitre');
+    assert(await page.locator('.todo').count() >= 5, 'checklist'); assert(t.includes('Avant Checking Out'), 'alerte non-retour');
   });
-  await check('Navigation entre les 5 onglets', async () => {
-    for (const tab of ['guide', 'map', 'me', 'settings', 'home']) {
+  await check('Navigation entre les 3 onglets', async () => {
+    for (const tab of ['guide', 'map', 'home']) {
       await page.click(`#nav a[data-tab=${tab}]`); await page.waitForTimeout(120);
       assert(await page.locator(`#nav a[data-tab=${tab}].on`).count() === 1, tab);
     }
   });
   await check('Affichage des catégories (15)', async () => {
-    await go(page, '#/guide'); assert((await page.locator('.tile').count()) === 15, 'tuiles');
+    await go(page, '#/guide'); assert((await page.locator('.tile').count()) === 16, 'tuiles');
   });
   await check('Recherche tolérante (« kingpin bowlnig »)', async () => {
     await page.fill('#q', 'kingpin bowlnig'); await page.waitForTimeout(500);
@@ -73,6 +74,7 @@ const go = async (page, hash) => { await page.goto(BASE + 'index.html' + hash); 
   await check('Validation d\'une découverte + favori + note', async () => {
     await page.click('[data-status=done]'); await page.waitForTimeout(200);
     await page.click('[data-fav]'); await page.waitForTimeout(200);
+    await page.click('details.more > summary');
     await page.fill('#note', 'Prendre une bombe collante'); await page.waitForTimeout(700);
     assert(await page.locator('[data-status=done].on').count() === 1, 'terminé');
   });
@@ -83,7 +85,7 @@ const go = async (page, hash) => { await page.goto(BASE + 'index.html' + hash); 
     assert((await page.inputValue('#note')) === 'Prendre une bombe collante', 'note perdue');
   });
   await check('Modification d\'une découverte (terminé → en cours)', async () => {
-    await page.click('[data-status=doing]'); await page.waitForTimeout(200);
+    await page.click('details.more > summary'); await page.click('[data-status=doing]'); await page.waitForTimeout(200);
     assert(await page.locator('[data-status=doing].on').count() === 1, 'en cours');
   });
   await check('Conservation après fermeture (nouvel onglet, même profil)', async () => {
@@ -101,6 +103,8 @@ const go = async (page, hash) => { await page.goto(BASE + 'index.html' + hash); 
     await page.click('.sheet [data-close]'); await page.waitForTimeout(300);
     const n = await page.locator('.card').count(); assert(n > 0 && n < 40, `résultats: ${n}`);
     assert(await page.locator('.card .badge.miss').count() === n, 'tous manquables');
+    await page.click('#fClear'); await page.waitForTimeout(200);
+    assert(await page.locator('#fClear').count() === 0, 'filtres non effacés');
   });
   await check('Compteur de progression mis à jour', async () => {
     await go(page, '#/me/stats');
@@ -147,7 +151,7 @@ const go = async (page, hash) => { await page.goto(BASE + 'index.html' + hash); 
     assert((await page.locator('.sheet').innerText()).includes('refusé'), 'pas de message');
   });
   await check('Signaler une erreur (dialogue intégré)', async () => {
-    await go(page, '#/entry/my-ufo'); await page.click('#report'); await page.fill('#askTx', 'Heure à vérifier'); await page.click('#askOk'); await page.waitForTimeout(300);
+    await go(page, '#/entry/my-ufo'); await page.click('details.more > summary'); await page.click('#report'); await page.fill('#askTx', 'Heure à vérifier'); await page.click('#askOk'); await page.waitForTimeout(300);
     const n = await page.evaluate(() => new Promise(r => { const q = indexedDB.open('leonida-explorer'); q.onsuccess = () => { const g = q.result.transaction('reports').objectStore('reports').count(); g.onsuccess = () => r(g.result); }; }));
     assert(n === 1, `signalements: ${n}`);
   });
@@ -183,6 +187,18 @@ const go = async (page, hash) => { await page.goto(BASE + 'index.html' + hash); 
     assert((await page.locator('.sheet').innerText()).includes('Kingpin'), 'popup');
     await page.locator('.sheet [data-toggle]').click(); await page.waitForTimeout(300);
     assert(await page.locator('.lmark[data-id=ms-kingpin].done').count() === 1, 'apparence terminée');
+  });
+  await check('Carte : marquer un lieu (bouton +) puis le retrouver dans le guide', async () => {
+    await go(page, '#/map'); await page.waitForTimeout(500);
+    await page.click('#mAdd'); const box = await page.locator('#mapRoot').boundingBox();
+    await page.mouse.click(box.x + box.width * 0.35, box.y + box.height * 0.55); await page.waitForTimeout(300);
+    await page.fill('#pinF [name=name]', 'Bar du port'); await page.click('#pinF button:not([type=button])'); await page.waitForTimeout(400);
+    assert(await page.locator('.lmark.cat-lieux').count() === 1, 'marqueur perso');
+    await go(page, '#/guide/lieux'); assert((await page.locator('.card b', { hasText: 'Bar du port' }).count()) === 1, 'fiche perso');
+  });
+  await check('Lien vers la carte GTABase', async () => {
+    await go(page, '#/entry/aq-golden-pendant');
+    assert((await page.locator('a.ext[href*="gtabase.com/gta-6/map/?feature=treasure"]').count()) === 1, 'lien filtré');
   });
   await check('Carte : zoom molette et dernière position conservée', async () => {
     await page.keyboard.press('Escape'); await go(page, '#/map');
@@ -238,7 +254,7 @@ const go = async (page, hash) => { await page.goto(BASE + 'index.html' + hash); 
 for (const [name, dev] of VIEWPORTS) {
   const { ctx, page, errors } = await newPage(dev);
   await check(`Affichage ${name} : pas de défilement horizontal, zones tactiles ≥ 44 px`, async () => {
-    for (const h of ['#/home', '#/guide', '#/guide/trophees', '#/entry/mp-afternoon-delight', '#/now', '#/me/stats', '#/settings', '#/map']) {
+    for (const h of ['#/home', '#/guide', '#/guide/trophees', '#/entry/mp-afternoon-delight', '#/entry/ms-kingpin', '#/now', '#/me/stats', '#/settings', '#/map']) {
       await go(page, h);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       assert(over <= 0, `${h} déborde de ${over}px`);

@@ -10,7 +10,7 @@ Ton guide compagnon personnel de **GTA VI** (PS5, mode histoire), en français. 
 
 | Fonction | État |
 |---|---|
-| 5 onglets (Accueil, Guide, Carte, Découvertes, Réglages), barre inférieure à une main | ✅ |
+| 3 onglets (Maintenant, Carte, Guide) ; découvertes et réglages via les icônes en haut de l'accueil | ✅ |
 | 203 fiches sourcées : chapitre 2 complet, 55 trophées, checklist 100 % (35 lignes), manquables, secrets, véhicules, armes | ✅ (voir [couverture](docs/COUVERTURE.md)) |
 | Statut de fiabilité, sources, date de vérification et divergences sur chaque fiche | ✅ |
 | Terminé / En cours / À faire / Favori / Note / Image perso / Signaler une erreur | ✅ enregistré immédiatement (IndexedDB) |

@@ -1,8 +1,8 @@
 # Bilan de couverture réelle du contenu
 
-Version 2026.11.28-1 · 203 fiches · vérifiées le 2026-11-28.
+Version 2026.11.28-1 · 204 fiches · vérifiées le 2026-11-28.
 
-Statuts : confirmee 117, probable 75, a_verifier 9, rumeur 2
+Statuts : confirmee 117, probable 76, a_verifier 9, rumeur 2
 
 | Catégorie | Fiches | Confirmées | Probables | À vérifier | Rumeurs | Couverture estimée du jeu |
 |---|---|---|---|---|---|---|
@@ -17,10 +17,11 @@ Statuts : confirmee 117, probable 75, a_verifier 9, rumeur 2
 | Exploration aquatique | 4 | 0 | 4 | 0 | 0 | 4 trésors sur 47 (≈ 9 %). |
 | Objets à collectionner | 10 | 0 | 10 | 0 | 0 | 9 cartes isolées sur environ 480 (≈ 2 %) ; aucun flamant, magazine ou panier individuel. |
 | Propriétés & garages | 3 | 2 | 1 | 0 | 0 | Planque et garage du chapitre 2, trophée des 8 garages. |
-| Mécaniques cachées & astuces | 10 | 6 | 4 | 0 | 0 | 10 astuces de base. |
+| Mécaniques cachées & astuces | 11 | 6 | 5 | 0 | 0 | 10 astuces de base. |
 | Checklist 100 % | 35 | 35 | 0 | 0 | 0 | 35/35 lignes de la checklist officielle (100 %). |
 | Trophées PS5 | 55 | 55 | 0 | 0 | 0 | 55/55 (100 %). |
 | Contenus manquables | 7 | 2 | 2 | 3 | 0 | Chapitre 2 couvert en détail ; chapitres 3-4 : 3 éléments signalés. |
+| Mes lieux sur la carte | 0 | 0 | 0 | 0 | 0 |  |
 
 ## Priorités traitées (selon ta demande)
 

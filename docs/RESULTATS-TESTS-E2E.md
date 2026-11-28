@@ -1,11 +1,11 @@
 # Résultats des tests de bout en bout
 
-Date : 2026-11-28T09:02:40.000Z
+Date : 2026-11-28T15:55:44.026Z
 Navigateur : Google Chrome (Chromium) en émulation d'appareils — **pas Safari iOS, pas un vrai iPhone**.
 
 ✅ Démarrage de l'application
-✅ Initialisation : 37 %, chapitre 2, prochaine = Afternoon Delight
-✅ Navigation entre les 5 onglets
+✅ Initialisation : 37 %, chapitre 2, prochaine = Afternoon Delight, checklist
+✅ Navigation entre les 3 onglets
 ✅ Affichage des catégories (15)
 ✅ Recherche tolérante (« kingpin bowlnig »)
 ✅ Ouverture d'une fiche
@@ -28,6 +28,8 @@ Navigateur : Google Chrome (Chromium) en émulation d'appareils — **pas Safari
 ✅ Administration : import CSV → file de validation
 ✅ Carte : état vide honnête puis import d'une image
 ✅ Carte : placer une fiche, marqueur, ouverture depuis le marqueur
+✅ Carte : marquer un lieu (bouton +) puis le retrouver dans le guide
+✅ Lien vers la carte GTABase
 ✅ Carte : zoom molette et dernière position conservée
 ✅ Manifeste PWA valide
 ✅ Service worker actif
@@ -40,4 +42,4 @@ Navigateur : Google Chrome (Chromium) en émulation d'appareils — **pas Safari
 ✅ Affichage iPad Mini (768×1024) : pas de défilement horizontal, zones tactiles ≥ 44 px
 ✅ Affichage Ordinateur (1280×800) : pas de défilement horizontal, zones tactiles ≥ 44 px
 
-**36/36 réussis.**
+**38/38 réussis.**

@@ -5,7 +5,7 @@ Règles : aucune donnée inventée. Champ inconnu = None. Chaque fiche cite ses 
 Statuts : confirmee (≥2 sources indépendantes concordantes), probable (1 source détaillée),
 a_verifier (sources divergentes ou formulations prudentes), rumeur, refutee.
 """
-import json, re, sys
+import json, re, sys, unicodedata
 from pathlib import Path
 
 VERIF = "2026-11-28"
@@ -82,6 +82,9 @@ SOURCES = {
  "gta6game-ch2": ("GTA6-Game — chapitre 2", "https://gta6-game.org/chapter-2/", "guide", "faible"),
  "solucemode-ch2": ("SoluceMode — chapitre 2", "https://solucemode.com/en/missions/chapter-2/", "guide", "faible"),
  "retrobroker-ch2": ("RetroBroker — checklist chapitre 2", "https://retrobroker.com/en-US/us/blog/gta-6-chapter-2-checklist", "guide", "moyenne"),
+ "perso": ("Mes observations en jeu", None, "personnel", "haute"),
+ "rockstar-map": ("Rockstar Games — téléchargements officiels GTA VI (carte de Leonida)", "https://www.rockstargames.com/VI/downloads", "officiel", "haute"),
+ "gameriv-interiors": ("Gameriv — trouver les bâtiments accessibles via la carte", "https://gameriv.com/gta-6-how-to-find-buildings-you-can-enter-using-the-map/", "guide", "moyenne"),
  "gamingpromax-ch2": ("GamingProMax — chapitre 2", "https://gamingpromax.com/gta-6-chapter-2-paradise-lost-walkthrough/", "guide", "faible"),
 }
 
@@ -112,7 +115,7 @@ CHAPTERS = [
 ]
 
 def slug(s):
-    s = s.lower().replace("'", "").replace("’", "")
+    s = unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().lower().replace("'", "").replace("’", "")
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 MISSIONS = []
@@ -143,6 +146,7 @@ CATS = [
  ("completion","Checklist 100 %","check-circle",["Histoire & tâches","Exploration & activités","Découvertes"]),
  ("trophees","Trophées PS5","trophy",["Platine & or","Argent","Bronze — histoire","Bronze — activités","Bronze — secrets"]),
  ("manquables","Contenus manquables","alert",["Chapitre 1 (passé)","Avant la fin du chapitre 2","Chapitres suivants"]),
+ ("lieux","Mes lieux sur la carte","map-pin",["Intérieurs accessibles","Secrets & curiosités","Objets & collectibles","Autres"]),
 ]
 CATEGORIES, SUBCATS = [], []
 for i, (cid, name, icon, subs) in enumerate(CATS):
@@ -467,6 +471,7 @@ MECH = [
  ("me-focus","Commandes","Combat Focus","Jauge de concentration qui ralentit le combat ; 5 éliminations en une utilisation = trophée Gunslinger.",["gta6bugs-trophy"],"probable"),
  ("me-criminal","Système de jeu","Profil criminel","Tes actions modifient ton profil criminel ; active ses notifications pour suivre le trophée Actions Speak Louder (500 actions).",["gta6bugs-trophy","outputlag-miss"],"probable"),
 ]
+MECH.append(("me-interieurs","Système de jeu","Repérer les bâtiments accessibles","Sur la carte du jeu, les bâtiments où l'on peut entrer sont d'un bleu plus foncé que les bâtiments décoratifs. Le mode Focus révèle aussi les portes utilisables et les entrées sous alarme. Marque ceux que tu visites sur la carte de l'app (appui long).",["gameriv-interiors"],"probable"))
 for eid, s, fr, d, srcs, st in MECH:
     E(eid, ME, s, fr, None, desc=d, status=st, sources=srcs, spoiler=0, kind="tip")
 
