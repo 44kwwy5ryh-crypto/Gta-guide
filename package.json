@@ -1,0 +1,1 @@
+{"type":"module","name":"leonida-explorer","version":"1.0.0","private":true,"scripts":{"test":"node --test tests/engine.test.mjs","e2e":"node tests/e2e.mjs","build:data":"python3 tools/build_guide.py"}}

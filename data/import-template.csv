@@ -1,0 +1,2 @@
+id,titleFr,titleEn,categoryId,subcategoryId,description,region,locationName,x,y,requiredChapter,requiredMissions,missable,missableConditions,difficulty,estimatedDuration,spoilerLevel,verificationStatus,sources,steps
+exemple-fiche,Nom français,English name,easter-eggs,easter-eggs--objets-inhabituels,Description courte,Vice City,Repère précis,,,2,ch2-coffee-break,false,,1,10,0,a_verifier,id-source-1|id-source-2,Étape 1|Étape 2
