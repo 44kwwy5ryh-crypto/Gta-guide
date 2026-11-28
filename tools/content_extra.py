@@ -66,7 +66,7 @@ for t, o, c in [
     story(C1, t, o, character=c, warnings=["Avant cette mission : sauvegarde manuelle et au moins 5 000 $ placés dans Family Savings, sinon l'argent liquide est perdu."] if t == "Tourist Trap" else None,
           tips=["Le lendemain, parle à Lucia pour accepter la méditation du balcon (uniquement au chapitre 1)."] if t == "Down to Earth" else None)
 
-C3 = "Chapitre 3 — Tits Ass Drug Money"
+C3 = "Chapitre 3 — TADM, bienvenue à Vice City"
 CH3 = [
  ("Welcome to Vice City", "Jason", "Rencontrer Dre'Quan et Boobie au Jack of Hearts, puis emménager.", ["Rejoindre le Jack of Hearts et parler à Dre'Quan et Boobie.", "S'installer à l'appartement 201 de Bayside."], [R("lieu","Appartement Bayside 201 (planque)"), R("trophee","T**s Ass Drug Money")]),
  ("Dealer's Choice", "Jason", "Vendre la marchandise avec Dre'Quan, puis le conduire à Southside.", ["Rejoindre Dre'Quan et faire les ventes.", "Au choix : « Pure » (vente facile) ou « Cut » (les acheteurs deviennent agressifs).", "Conduire Dre'Quan à Southside."], [R("argent","≈ 1 500 $ (Game8)")]),
@@ -100,7 +100,7 @@ for t, c, o, st, rw in CH3:
           warnings=["Sauvegarde avant : pas de rejouabilité. Gardez toute la cargaison de Company Property et posez les 3 charges."] if t == "The Cartel Heist" else None,
           completion=("Limite d'un peu moins de 11 minutes avec les 3 charges (12 selon Game8). 10 millions ensachés à temps = fuite discrète." if t == "The Cartel Heist" else None))
 
-C4 = "Chapitre 4 — Vice City, Baby"
+C4 = "Chapitre 4 — Vice City, baby"
 for t, o, c in [("Ocean Beach","Début du chapitre et installation à Vice City.",None),("Another Life","Événements personnels de Lucia.","Lucia"),("Company Cars","Rencontrer le concierge et obtenir des véhicules pour les prochains boulots.",None),("Lawyer Up","Rencontrer Abe Gonzalez et remplir les objectifs juridiques.",None),("Party Hard","Assurer la sécurité d'une fête de célébrité.",None),("Heavy Lifting","Mission de livraison.","Jason et Lucia"),("Photo/Shoot","Séance photo promotionnelle avec Dre'Quan.",None),("Making Gainz","Mission fitness liée au plan de Raul.","Lucia"),("Watch It","Mission du propriétaire de boîte de nuit avec Dre'Quan.",None),("Cash Injections","Suite avec Nate et les contacts du braquage.","Lucia"),("Amateur Hour","Confronter le réalisateur avec Cisco.","Lucia"),("Dirty Work","Boulot de Raina et préparation de l'aéroport.",None),("Too Much Baggage","Repérer l'aéroport en bagagiste.","Jason"),("Adventures in Babysitting","Protéger Andrés à la boîte de nuit.",None),("Fresh Evidence","Aider Dre'Quan à voler des preuves de chantage.",None),("Power Play","Recueillir des infos et préparer la suite du VCIA Takedown.",None),("Child's Play","Sauver Rafa de ses ravisseurs.",None),("Headliners","Soirée de lancement et concert des Real Dimez au VYB.",None),("Close Surveillance","Observer des cibles avec le drone espion.","Jason"),("Delivery Method","Mission d'infiltration de Jason.","Jason"),("Team Building","Mission avec l'équipe de Kordell.","Lucia"),("Fully Catered","Voler le véhicule de traiteur pour l'opération à l'aéroport.",None),("VCIA Takedown","Le braquage de l'aéroport.",None),("Sunset","Gérer les suites du braquage avec Jason et Lucia.","Jason et Lucia"),("Starting From Zero","Derniers événements du chapitre 4.",None)]:
     story(C4, t, o, character=c, rewards=[R("arme","Francisco's LMG 6 (à récupérer pendant la mission)")] if t == "VCIA Takedown" else None)
 
@@ -379,3 +379,48 @@ def apply_patches():
             elif e["kind"] == "vehicle": e["completionConditions"] = "Scanné avec WAiNK (Progression > Véhicules) ; enregistré si tu veux le garder."
             elif e["kind"] == "collectible": e["completionConditions"] = "L'objet apparaît dans Progression > Collections."
             elif e["kind"] == "treasure": e["completionConditions"] = "L'objet est rapporté à Kenton et compté dans son set."
+
+# ---------------------------------------------------------------- noms français officiels des missions (v1.3)
+SOURCES.update({
+ "dexerto-fr": ("Dexerto FR — toutes les missions de GTA 6", "https://www.dexerto.fr/gta/toutes-missions-gta-6-1664376/", "presse", "haute"),
+ "redbull-fr": ("Red Bull FR — liste complète des missions", "https://www.redbull.com/ca-fr/gta-6-liste-complete-des-missions", "presse", "haute"),
+})
+FR_NAMES = {
+ "ch1": ["Prologue","Partie de pêche","Aux armes","Juste une égratignure","Frais de labo","Attention indésirable","Plomberie","Hé, Arnold !","Island Dreams","Feng Shui","Enfin libre","Buckme","Nettoyer après Donnie","Terre à terre","Ciel dégagé","Permission de sortie","Bourbier","ByeBye Don","Recalibrage","Piège à touristes","Home Sweet Home","Sortie d'hôpital"],
+ "ch2": ["Y a quoi dans le sac ?","Traque ambulance","Nouvelle adresse","Virées entre filles","Moses","Véhicule quotidien","Et moi Dunk !","Course matinale","Pause café","Délits et délices","Heurts de départ"],
+ "ch3": ["Bienvenue à Vice City","Came de choix","Rencontre avec les Herder","Origine douteuse","Mami a toujours raison","Urgence immobilière","Tyrone","Litière cachotière","Service de voiture","En vedette","Boobie Time","Premières impressions","La main dans le sac","Crosstown Traffic","Enquête de solvabilité","Voler la Zorrusso pour Randy","Sinfrontera National Bank","Experte en sécurité","Conduire ou mourir","En bonne compagnie","Le chaînon manquant","Un plan bien monté","Cooties","Une banlieue came","Explosifs cachés","Le coup du cartel"],
+ "ch4": ["Ocean Beach","Une autre vie","Voitures de fonction","Avocat","Fête de cristal","Poids lourd","Shooting photo","Prise de masse","Montre en main","Afflux de liquidités","Amat'heure","Sale boulot","Bagage encombrant","Babysitting nocturne","Nouvelles pièces à conviction","Mise à sac musclée","Jeu d'enfant","Têtes d'affiche","Surveillance rapprochée","Méthode de livraison","Une équipe en béton","Restauration complète","Trafic aérien","La dernière chevauchée","Repartir de zéro"],
+ "ch5": ["Vol de coucou","En quête de liberté","VC Baby","Flair marin","Opération Savage Glory","Garde préventive","La fin du chemin"],
+}
+CH_FR = {"ch1": "Just Like Paradise", "ch2": "Paradise Lost", "ch3": "TADM, bienvenue à Vice City", "ch4": "Vice City, baby", "ch5": "Top of the World, Ma"}
+_SKIP_TEXT = {"Moses", "Tyrone", "Sunset", "Buck Me", "Prologue", "Ocean Beach", "Cooties", "VC Baby", "Feng Shui", "Island Dreams", "Home Sweet Home", "Boobie Time", "Crosstown Traffic", "Sinfrontera National Bank"}
+
+def apply_french_names():
+    import re as _re
+    en2fr = {}
+    for ch in CHAPTERS:
+        names = FR_NAMES[ch["id"]]
+        assert len(names) == len(ch["missionIds"]), ch["id"]
+        ch["titleFr"] = CH_FR[ch["id"]]
+        for mid_, fr in zip(ch["missionIds"], names):
+            m = next(x for x in MISSIONS if x["id"] == mid_)
+            m["titleFr"] = fr
+            if fr != m["titleEn"] and m["titleEn"] not in _SKIP_TEXT:
+                en2fr[m["titleEn"]] = fr
+    by_m = {m["id"]: m for m in MISSIONS}
+    for e in ENTRIES:
+        if e.get("kind") == "story" and e.get("storyMission") in by_m:
+            e["titleFr"] = by_m[e["storyMission"]]["titleFr"]
+            for s in ("dexerto-fr", "redbull-fr"):
+                if s not in e["sources"]: e["sources"].append(s)
+    pats = sorted(en2fr, key=len, reverse=True)
+    rx = _re.compile("|".join(_re.escape(p) for p in pats))
+    sub = lambda t: rx.sub(lambda mo: f"« {en2fr[mo.group(0)]} »", t) if isinstance(t, str) else t
+    for e in ENTRIES:
+        for k in ("description", "completionConditions", "prerequisites", "missableConditions", "divergence", "locationName"):
+            e[k] = sub(e.get(k))
+        if e.get("kind") != "story" and e.get("titleFr"): e["titleFr"] = sub(e["titleFr"])
+        e["tips"] = [sub(t) for t in e.get("tips") or []]
+        e["warnings"] = [sub(t) for t in e.get("warnings") or []]
+        for st in e.get("walkthroughSteps") or []: st["text"] = sub(st["text"]); st["warning"] = sub(st.get("warning")) if st.get("warning") else st.get("warning")
+        for r in e.get("rewards") or []: r["value"] = sub(r.get("value"))

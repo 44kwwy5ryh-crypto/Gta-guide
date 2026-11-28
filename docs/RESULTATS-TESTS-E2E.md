@@ -1,6 +1,6 @@
 # Résultats des tests de bout en bout
 
-Date : 2026-11-28T21:29:56.031Z
+Date : 2026-11-28T21:40:48.769Z
 Navigateur : Google Chrome (Chromium) en émulation d'appareils — **pas Safari iOS, pas un vrai iPhone**.
 
 ✅ Démarrage de l'application

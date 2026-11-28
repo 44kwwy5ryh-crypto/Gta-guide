@@ -104,7 +104,7 @@ export function missionLabel(missionId, ctx) {
   const i = ctx.midx[missionId];
   const allow = ctx.mode === 'strict' ? ctx.lastIdx : ctx.nextIdx;
   if (ctx.mode !== 'libre' && i > allow) return `Mission n°${m.order} (nom masqué)`;
-  return m.titleEn;
+  return m.titleFr || m.titleEn;
 }
 
 export const displayTitle = e => e.titleFr || e.titleEn || e.id;
