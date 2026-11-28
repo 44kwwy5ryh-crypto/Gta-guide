@@ -215,7 +215,7 @@ details.spoil summary::-webkit-details-marker { display: none; }
 details.more { margin: 14px 0; } details.more > summary { list-style: none; cursor: pointer; text-align: center; padding: 14px; border-radius: 14px; border: 1px dashed var(--line); color: var(--mut); font-weight: 700; }
 details.more > summary::-webkit-details-marker { display: none; } details.more[open] > summary { margin-bottom: 8px; }
 .btn.on { border-color: var(--pink); color: var(--pink); }
-.link.ext { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; margin-left: 12px; } .link.ext .ico { width: 14px; height: 14px; }
+.link.ext { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; } .link.ext .ico { width: 14px; height: 14px; }
 .howto { text-align: left; padding: 0; list-style: none; counter-reset: h; }
 .howto li { counter-increment: h; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 14px 14px 56px; margin: 10px 0; display: flex; flex-direction: column; gap: 6px; }
 .howto li::before { content: counter(h); position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #2a0a1d; font-weight: 800; }
@@ -224,3 +224,7 @@ details.more > summary::-webkit-details-marker { display: none; } details.more[o
 .sheet .btn[href] { width: 100%; margin-top: 8px; }
 .factive { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; margin-bottom: 8px; border-radius: 12px; background: rgba(255,61,139,.12); color: #ffd9ea; font-size: .88rem; }
 .factive .link { background: none; border: 0; color: var(--teal); font: inherit; font-weight: 700; min-height: 44px; }
+.pagetitle { margin: 8px 0 6px; }
+.maprow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.maprow .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--tx); }
+.maprow .ico { width: 18px; height: 18px; color: var(--pink); }
