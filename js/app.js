@@ -4,7 +4,7 @@ import * as EN from './engine.js';
 import { icon } from './icons.js';
 import { LeonidaMap } from './map.js';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => (s ?? '').toString().replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtDate = d => d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
@@ -137,34 +137,35 @@ async function reveal(id) {
 // ---------------------------------------------------------------- vues
 const views = {};
 
+function todoList(ctx, n = 8) {
+  const r = EN.recommend(ctx), seen = new Set(), out = [];
+  for (const id of ['before-next', 'trophies', 'side', 'near', 'secrets', 'vehicles', 'weapons'])
+    for (const e of r.sections.find(s => s.id === id)?.items || []) if (!seen.has(e.id) && e.kind !== 'property' && !(e.kind === 'trophy' && e.missable)) { seen.add(e.id); out.push(e); }
+  return out.slice(0, n);
+}
+function todoRow(e) {
+  const where = [e.region, e.locationName].filter(Boolean)[0];
+  return `<div class="todo" data-open="${e.id}"><button class="c-check" data-toggle="${e.id}" aria-label="Marquer terminé">${icon('check')}</button>
+    <div class="c-body"><b>${esc(EN.displayTitle(e))}</b><small>${e.missable ? '<span class="dot-miss">Manquable</span> · ' : ''}${esc(where || S.ctx.cats[e.categoryId]?.nameFr || '')}</small></div>${icon('chevron')}</div>`;
+}
+
 views.home = () => {
   const ctx = S.ctx, st = EN.stats(ctx);
-  const last = ctx.missions[S.settings.lastMissionId], next = S.settings.nextMissionId;
-  const reco = EN.recommend(ctx);
-  const prio = reco.sections.find(s => s.id === 'before-next')?.items.slice(0, 4) || [];
+  const next = S.settings.nextMissionId;
+  const todo = todoList(ctx);
   const resume = S.settings.lastView && ctx.byId[S.settings.lastView];
-  const upd = S.guide.contentUpdates.at(-1);
+  const pnr = ctx.byId['mq-fin-ch2'];
+  const showPnr = pnr && S.settings.chapter === 2 && !EN.isDone(pnr, ctx);
   return `
-  <header class="hero">
-    <div class="sun"></div>
-    <h1>LEONIDA<br><span>EXPLORER</span></h1>
-    <p class="tag">Explore. Découvre. Collectionne.</p>
-  </header>
-  <section class="stats2">
-    <div class="ring" style="--p:${S.settings.gamePercent}"><b>${S.settings.gamePercent}%</b><small>Progression<br>officielle du jeu</small></div>
-    <div class="ring alt" style="--p:${st.percent}"><b>${st.percent}%</b><small>Exploration<br>Leonida Explorer</small></div>
-  </section>
-  <section class="panel">
-    <div class="row"><span>${icon('flag')} Chapitre</span><b>${S.settings.chapter} — ${esc(S.guide.chapters.find(c => c.number == S.settings.chapter)?.titleEn || '')}</b></div>
-    <div class="row"><span>${icon('check')} Dernière mission</span><b>${esc(last ? EN.missionLabel(last.id, ctx) : '—')}</b></div>
-    <div class="row"><span>${icon('chevron')} Prochaine</span><b>${esc(next ? EN.missionLabel(next, ctx) : '—')}</b></div>
-  </section>
-  <a class="cta" href="#/now">${icon('compass')}<span><b>Que faire maintenant ?</b><small>Suggestions adaptées à ta partie</small></span>${icon('chevron')}</a>
-  ${resume ? `<a class="resume" href="#/entry/${resume.id}">${icon('refresh')} Reprendre : ${esc(EN.displayTitle(resume))}</a>` : ''}
-  ${st.missableOpen ? `<a class="alert-card" href="#/guide/manquables">${icon('alert')}<span><b>${st.missableOpen} contenus manquables encore accessibles</b><small>Point de non-retour à la fin du chapitre 2 : vérifie avant Checking Out</small></span></a>` : ''}
-  <h2>Prioritaire</h2>${list(prio)}
-  <h2>Catégories</h2>${catGrid()}
-  ${upd ? `<h2>Nouveautés</h2><a class="panel news" href="#/news"><b>${esc(upd.title)}</b><small>${fmtDate(upd.date)} · v${esc(upd.version)}</small><p>${esc(upd.summary)}</p></a>` : ''}`;
+  <header class="topbar"><span class="brand">LEONIDA <i>EXPLORER</i></span>
+    <a class="ibtn" href="#/me/stats" aria-label="Mes découvertes">${icon('star')}</a><a class="ibtn" href="#/settings" aria-label="Réglages">${icon('settings')}</a></header>
+  <a class="mission" href="#/settings"><small>Chapitre ${S.settings.chapter} · ta prochaine mission</small><b>${esc(next ? EN.missionLabel(next, ctx) : '—')}</b>
+    <span class="pills"><span>Jeu ${S.settings.gamePercent} %</span><span>Exploré ${st.percent} %</span></span></a>
+  ${showPnr ? `<a class="alert-card" href="#/entry/mq-fin-ch2">${icon('alert')}<span><b>Avant Checking Out</b><small>Dernière mission du chapitre : prépare 15 000 $ et finis ce qui est manquable.</small></span>${icon('chevron')}</a>` : ''}
+  <h2>À faire maintenant</h2>
+  ${todo.length ? `<div class="todos">${todo.map(todoRow).join('')}</div>` : '<p class="empty">Tout est fait pour ton stade de progression 🎉</p>'}
+  <a class="more-link" href="#/now">Plus d'idées ${icon('chevron')}</a>
+  ${resume ? `<a class="resume" href="#/entry/${resume.id}">${icon('refresh')} Reprendre : ${esc(EN.displayTitle(resume))}</a>` : ''}`;
 };
 
 function catGrid() {
@@ -201,8 +202,8 @@ views.guide = (catId, subId) => {
   }
   return `<div class="searchbar"><div class="sb">${icon('search')}<input id="q" type="search" placeholder="Rechercher (FR, EN, lieu, récompense…)" value="${esc(S.query)}" autocomplete="off" aria-label="Recherche"></div>
     <button class="ibtn" id="openFilters" aria-label="Filtres">${icon('filter')}${filterSummary()}</button></div>
-    <div class="sortrow"><label>Tri <select id="sort">${[['priority', 'Priorité'], ['name', 'Nom'], ['proximity', 'Proximité'], ['difficulty', 'Difficulté'], ['reward', 'Récompense'], ['date', 'Date d\'ajout']].map(([v, l]) => `<option value="${v}" ${S.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-    ${catId || S.query ? '<a href="#/guide" class="link">Toutes les catégories</a>' : ''}</div>
+    ${catId || S.query ? `<div class="sortrow"><a href="#/guide" class="link">${icon('back')} Toutes les catégories</a></div>` : ''}
+    ${filterSummary() ? `<div class="factive">Filtres actifs <button class="link" id="fClear">Tout effacer</button></div>` : ''}
     <div id="results">${body}</div>`;
 };
 
@@ -211,6 +212,7 @@ function openFilters() {
   const chk = (group, val, label) => `<label class="tog"><input type="checkbox" data-fg="${group}" value="${val}" ${(f[group] || []).includes(val) ? 'checked' : ''}><span>${label}</span></label>`;
   const sel = (k, opts, label) => `<label class="fld">${label}<select data-fs="${k}"><option value="">Tous</option>${opts.map(([v, l]) => `<option value="${esc(v)}" ${f[k] == v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
   const el = sheet(`<h2>Filtres</h2>
+    <label class="fld">Trier par<select data-sort>${[['priority', 'Priorité'], ['name', 'Nom'], ['proximity', 'Proximité'], ['difficulty', 'Difficulté'], ['reward', 'Récompense'], ['date', 'Date d\'ajout']].map(([v, l]) => `<option value="${v}" ${S.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
     <h3>Disponibilité</h3><div class="togs">${chk('avail', 'now', 'Accessible maintenant')}${chk('avail', 'later', 'À débloquer')}${chk('avail', 'unknown', 'Conditions inconnues')}</div>
     <h3>Ma progression</h3><div class="togs">${chk('progress', 'none', 'Non commencé')}${chk('progress', 'todo', 'À faire')}${chk('progress', 'doing', 'En cours')}${chk('progress', 'done', 'Terminé')}</div>
     <div class="togs"><label class="tog"><input type="checkbox" data-fb="favorites" ${f.favorites ? 'checked' : ''}><span>Favoris</span></label><label class="tog"><input type="checkbox" data-fb="missable" ${f.missable ? 'checked' : ''}><span>Manquable</span></label><label class="tog"><input type="checkbox" data-fb="hideDone" ${f.hideDone ? 'checked' : ''}><span>Masquer terminés</span></label></div>
@@ -226,6 +228,7 @@ function openFilters() {
     if (t.dataset.fg) { const g = t.dataset.fg; const s = new Set(f[g] || []); t.checked ? s.add(t.value) : s.delete(t.value); f[g] = [...s]; }
     if (t.dataset.fb) f[t.dataset.fb] = t.checked;
     if (t.dataset.fs) f[t.dataset.fs] = t.value || null;
+    if (t.dataset.sort !== undefined) S.sort = t.value;
   });
   el.querySelector('#fReset').onclick = () => { S.filters = {}; closeSheet(); render(); };
 }
@@ -233,51 +236,49 @@ function openFilters() {
 views.entry = id => {
   const ctx = S.ctx, e = ctx.byId[id];
   if (!e) return '<p class="empty">Fiche introuvable.</p>';
-  if (EN.visibility(e, ctx) === 'masked') return `<div class="masked-full">${icon('lock', 'big')}<h2>Contenu masqué</h2><p>Cette fiche concerne une partie de l'histoire que tu n'as pas encore atteinte (mode anti-spoiler : ${esc(S.settings.spoilerMode)}).</p><button class="btn" data-reveal="${id}">Révéler quand même</button></div>`;
+  if (EN.visibility(e, ctx) === 'masked') return `<div class="masked-full">${icon('lock', 'big')}<h2>Contenu masqué</h2><p>Cette fiche concerne une partie de l'histoire que tu n'as pas encore atteinte.</p><button class="btn" data-reveal="${id}">Révéler quand même</button></div>`;
   if (S.settings.lastView !== id) setSetting('lastView', id, false);
   const p = EN.progressOf(e, ctx), rec = ctx.progress[id] || {};
-  const av = EN.availability(e, ctx), cat = ctx.cats[e.categoryId], sub = ctx.subs[e.subcategoryId];
+  const av = EN.availability(e, ctx), cat = ctx.cats[e.categoryId];
   const srcs = (e.sources || []).map(s => S.guide.sources.find(x => x.id === s)).filter(Boolean);
   const steps = e.walkthroughSteps || [];
   const isStory = e.kind === 'story';
+  const tracked = EN.isTracked(e);
+  const where = [e.region, e.locationName].filter(Boolean).join(' — ');
   const conds = [
-    ['Chapitre', e.requiredChapter], ['Mission préalable', (e.requiredMissions || []).map(m => EN.missionLabel(m, ctx)).join(', ')],
+    ['Chapitre', e.requiredChapter], ['Après la mission', (e.requiredMissions || []).map(m => EN.missionLabel(m, ctx)).join(', ')],
     ['Personnage', e.requiredCharacter], ['Heure', e.requiredTime], ['Météo', e.requiredWeather], ['Équipement', e.requiredEquipment],
     ['Argent', e.requiredMoney != null ? `${e.requiredMoney.toLocaleString('fr-FR')} $` : null], ['Autres conditions', e.prerequisites]].filter(([, v]) => v);
-  const stepsHtml = steps.length ? `<ol class="steps">${steps.map(s => `<li>${esc(s.text)}${s.warning ? `<div class="warn">${icon('alert')} ${esc(s.warning)}</div>` : ''}</li>`).join('')}</ol>` : '<p class="muted">Aucune solution pas à pas documentée de façon fiable pour l\'instant.</p>';
+  const stepsHtml = steps.length ? `<ol class="steps">${steps.map(s => `<li>${esc(s.text)}${s.warning ? `<div class="warn">${icon('alert')} ${esc(s.warning)}</div>` : ''}</li>`).join('')}</ol>` : '<p class="muted">Pas encore de solution pas à pas fiable.</p>';
   const media = (S.mediaCache || {})[id] || [];
+  const attention = [e.missable ? (e.missableConditions || 'Peut devenir inaccessible.') : null, ...(e.warnings || [])].filter(Boolean);
   return `<div class="detail">
     <a class="back" href="javascript:history.back()">${icon('back')} Retour</a>
     <div class="d-head cat-${e.categoryId}">
       <span class="d-ico">${catIcon(e.categoryId)}</span>
       <h1>${esc(EN.displayTitle(e))}</h1>
-      ${e.titleFr && e.titleEn ? `<p class="en">${esc(e.titleEn)}</p>` : (!e.titleFr ? '<p class="en">Nom officiel anglais — nom français à vérifier</p>' : '')}
-      <p class="crumbs">${esc(cat?.nameFr)} › ${esc(sub?.nameFr)}</p>
-      <div class="c-tags">${statusBadge(e.verificationStatus)}${e.missable ? '<span class="badge miss">Manquable</span>' : '<span class="badge">Non manquable</span>'}<span class="badge av-${av}">${EN.AVAIL_LABELS[av]}</span>${e.difficulty ? `<span class="badge">Difficulté ${'●'.repeat(e.difficulty)}${'○'.repeat(3 - e.difficulty)}</span>` : ''}${e.estimatedDuration ? `<span class="badge">${icon('clock')} ~${e.estimatedDuration} min</span>` : ''}${e.pending ? '<span class="badge pend">En attente de validation</span>' : ''}</div>
-      <p class="id">ID permanent : <code>${esc(e.id)}</code></p>
+      <div class="c-tags">${statusBadge(e.verificationStatus)}${e.missable ? '<span class="badge miss">Manquable</span>' : ''}${av === 'later' ? '<span class="badge av-later">Pas encore accessible</span>' : ''}${e.estimatedDuration ? `<span class="badge">${icon('clock')} ~${e.estimatedDuration} min</span>` : ''}</div>
     </div>
-    ${EN.isTracked(e) ? `<div class="actions">
-      ${['todo', 'doing', 'done'].map(s => `<button class="act ${p.status === s ? 'on' : ''}" data-status="${s}">${icon(s === 'done' ? 'check' : s === 'doing' ? 'clock' : 'flag')}<span>${EN.PROGRESS_LABELS[s]}</span></button>`).join('')}
-      <button class="act ${rec.favorite ? 'on fav' : ''}" data-fav>${icon('heart')}<span>Favori</span></button>
-    </div>${p.derived ? '<p class="muted center">Terminé d\'après ta dernière mission renseignée.</p>' : ''}` : ''}
-    ${media.length ? `<div class="gallery">${media.map(m => `<img src="${m.url}" alt="Image ajoutée" loading="lazy">`).join('')}</div>` : ''}
-    <section class="blk"><h3>Description</h3><p>${esc(e.description)}</p></section>
-    ${e.divergence ? `<section class="blk diverge"><h3>${icon('alert')} Divergences entre sources</h3><p>${esc(e.divergence)}</p></section>` : ''}
-    ${e.missable ? `<section class="blk missable"><h3>${icon('alert')} Manquable</h3><p>${esc(e.missableConditions || 'Conditions exactes non documentées.')}</p></section>` : ''}
-    <section class="blk"><h3>Localisation</h3>
-      <dl>${[['Région', e.region], ['Lieu', e.locationName], ['Coordonnées', e.coordinates ? `x ${e.coordinates.x.toFixed(3)} · y ${e.coordinates.y.toFixed(3)}${e.coordinates.userPlaced ? ' (placé par toi)' : ''}` : 'Non vérifiées']].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v || 'Non documenté')}</dd>`).join('')}</dl>
-      <div class="btns">${e.coordinates ? `<a class="btn ghost" href="#/map?focus=${id}">${icon('map-pin')} Afficher sur la carte</a>` : ''}<a class="btn ghost" href="#/map?place=${id}">${icon('target')} ${e.coordinates ? 'Déplacer' : 'Placer'} sur ma carte</a></div>
-    </section>
-    ${conds.length ? `<section class="blk"><h3>Conditions d'accès</h3><dl>${conds.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>` : (av === 'unknown' ? '<section class="blk"><h3>Conditions d\'accès</h3><p class="muted">Conditions de déblocage non documentées par les sources.</p></section>' : '')}
-    <section class="blk"><h3>Solution détaillée</h3>${isStory ? `<details class="spoil"><summary>${icon('eye')} Afficher la solution (spoilers de mission)</summary>${stepsHtml}</details>` : stepsHtml}</section>
-    ${e.completionConditions ? `<section class="blk"><h3>Conditions de réussite</h3><p>${esc(e.completionConditions)}</p></section>` : ''}
-    ${e.rewards?.length ? `<section class="blk"><h3>Récompenses</h3><ul class="rewards">${e.rewards.map(r => `<li><span class="badge">${esc(r.type)}</span> ${esc(r.value || '')}</li>`).join('')}</ul></section>` : ''}
-    ${(e.tips?.length || e.warnings?.length) ? `<section class="blk"><h3>Conseils</h3><ul>${(e.warnings || []).map(w => `<li class="w">${icon('alert')} ${esc(w)}</li>`).join('')}${(e.tips || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>` : ''}
-    <section class="blk"><h3>Informations complémentaires</h3><dl>${[['Rejouable', e.repeatable == null ? 'Non documenté' : (e.repeatable ? 'Oui' : 'Non')], ['Réapparition', e.respawnConditions || 'Non documenté'], ['Version du jeu', e.gameVersion], ['Dernière vérification', fmtDate(e.lastVerifiedAt)]].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>
-    ${e.relatedEntries?.length ? `<section class="blk"><h3>Contenus associés</h3>${list(e.relatedEntries.map(r => ctx.byId[r]).filter(Boolean))}</section>` : ''}
-    <section class="blk"><h3>Sources</h3>${srcs.length ? `<ul class="srcs">${srcs.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)} ${icon('external')}</a><small>${esc(s.type)} · fiabilité ${esc(s.reliability)} · vérifiée le ${fmtDate(s.verifiedAt)}</small></li>`).join('')}</ul>` : '<p class="muted">Aucune source.</p>'}</section>
-    <section class="blk"><h3>Ma note</h3><textarea id="note" rows="3" placeholder="Note personnelle…">${esc(rec.note || '')}</textarea></section>
-    <div class="btns"><button class="btn ghost" id="addImg">${icon('image')} Ajouter une image</button><button class="btn ghost" id="report">${icon('alert')} Signaler une erreur</button><a class="btn ghost" href="#/admin/edit/${id}">${icon('edit')} Modifier</a></div>
+    ${tracked ? `<div class="main-acts"><button class="bigdone ${p.status === 'done' ? 'on' : ''}" data-status="done">${icon('check')} ${p.status === 'done' ? 'Terminé' : 'Marquer terminé'}</button><button class="act heart ${rec.favorite ? 'on fav' : ''}" data-fav aria-label="Favori">${icon('heart')}</button></div>` : ''}
+    ${e.description ? `<p class="lead">${esc(e.description)}</p>` : ''}
+    ${attention.length ? `<section class="blk missable"><h3>${icon('alert')} Attention</h3>${attention.map(a => `<p>${esc(a)}</p>`).join('')}</section>` : ''}
+    ${where || e.coordinates ? `<section class="blk"><h3>${icon('map-pin')} Où</h3><p>${esc(where || 'Position placée sur ta carte')}</p>${e.coordinates ? `<a class="link" href="#/map?focus=${id}">Voir sur ma carte</a>` : ''}${gtabaseLink(e)}</section>` : ''}
+    <section class="blk"><h3>${icon('flag')} Quoi faire</h3>${isStory ? `<details class="spoil"><summary>${icon('eye')} Afficher la solution</summary>${stepsHtml}</details>` : stepsHtml}</section>
+    ${e.rewards?.length ? `<section class="blk"><h3>${icon('trophy')} Récompense</h3><ul class="rewards">${e.rewards.map(r => `<li>${esc(r.value || r.type)}</li>`).join('')}</ul></section>` : ''}
+    <details class="more"><summary>Plus de détails</summary>
+      ${media.length ? `<div class="gallery">${media.map(m => `<img src="${m.url}" alt="Image ajoutée" loading="lazy">`).join('')}</div>` : ''}
+      ${p.derived ? '<p class="muted">Terminé d\'après ta dernière mission.</p>' : ''}
+      ${tracked ? `<div class="btns">${['todo', 'doing'].map(s => `<button class="btn ghost sm ${p.status === s ? 'on' : ''}" data-status="${s}">${EN.PROGRESS_LABELS[s]}</button>`).join('')}</div>` : ''}
+      ${e.divergence ? `<section class="blk diverge"><h3>Les sources ne sont pas d'accord</h3><p>${esc(e.divergence)}</p></section>` : ''}
+      ${conds.length ? `<section class="blk"><h3>Conditions</h3><dl>${conds.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>` : ''}
+      ${e.completionConditions ? `<section class="blk"><h3>Comment savoir que c'est fait</h3><p>${esc(e.completionConditions)}</p></section>` : ''}
+      ${e.tips?.length ? `<section class="blk"><h3>Conseils</h3><ul>${e.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>` : ''}
+      ${e.relatedEntries?.length ? `<section class="blk"><h3>À voir aussi</h3>${list(e.relatedEntries.map(r => ctx.byId[r]).filter(Boolean))}</section>` : ''}
+      <section class="blk"><h3>Sources</h3>${srcs.length ? `<ul class="srcs">${srcs.map(s => `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)} ${icon('external')}</a>` : `<span>${esc(s.title)}</span>`}<small>fiabilité ${esc(s.reliability)} · vérifiée le ${fmtDate(s.verifiedAt || e.lastVerifiedAt)}</small></li>`).join('')}</ul>` : '<p class="muted">Aucune source.</p>'}</section>
+      <section class="blk"><h3>Ma note</h3><textarea id="note" rows="3" placeholder="Note personnelle…">${esc(rec.note || '')}</textarea></section>
+      <div class="btns"><a class="btn ghost sm" href="#/map?place=${id}">${icon('target')} ${e.coordinates ? 'Déplacer' : 'Placer'} sur ma carte</a><button class="btn ghost sm" id="addImg">${icon('image')} Image</button><button class="btn ghost sm" id="report">${icon('alert')} Signaler</button><a class="btn ghost sm" href="#/admin/edit/${id}">${icon('edit')} Modifier</a></div>
+      <p class="id">${esc(cat?.nameFr)} · ${e.titleFr && e.titleEn ? `nom original : ${esc(e.titleEn)} · ` : ''}ID ${esc(e.id)} · ${esc(e.gameVersion || '')}</p>
+    </details>
   </div>`;
 };
 
@@ -372,16 +373,44 @@ views.about = () => `<a class="back" href="#/settings">${icon('back')} Réglages
 
 // ---------------------------------------------------------------- carte
 views.map = () => `<div class="mapwrap"><div id="mapRoot"></div>
-  <div class="map-top"><button class="ibtn" id="mFilters" aria-label="Filtres de carte">${icon('filter')}</button><button class="ibtn ${S.mapPosMode ? 'on' : ''}" id="mPos" aria-label="Placer ma position">${icon('user')}</button><button class="ibtn" id="mNear" aria-label="Autour de moi">${icon('compass')}</button><button class="ibtn" id="mLegend" aria-label="Légende">${icon('info')}</button></div>
+  <div class="map-top"><button class="ibtn" id="mAdd" aria-label="Marquer un lieu">${icon('plus')}</button><button class="ibtn" id="mPos" aria-label="Ma position">${icon('user')}</button><button class="ibtn" id="mFilters" aria-label="Filtres et légende">${icon('filter')}</button></div>
   <div class="map-hint" id="mHint" hidden></div>
   <div id="mapEmpty" class="map-empty" hidden>
-    ${icon('map', 'big')}<h2>Carte de Leonida</h2>
-    <p>Aucune carte de GTA VI sous licence réutilisable n'a été trouvée : l'app n'en fabrique pas de fausse. Importe ta propre image de carte (par ex. une photo de la carte du jeu prise sur ta télé) et place tes découvertes dessus.</p>
-    <button class="btn" id="mImport">${icon('upload')} Importer une image de carte</button>
-    <h3>En attendant : cartes externes</h3>
-    <div class="links"><a href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener">GTABase — carte interactive ${icon('external')}</a><a href="https://thegta6map.com/" target="_blank" rel="noopener">TheGTA6Map ${icon('external')}</a></div>
-    <h3>Explorer par région</h3>${regionList()}
+    <a class="cta" href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener">${icon('map')}<span><b>Carte complète GTABase</b><small>Tous les lieux déjà repérés : planques, magasins, collectibles, armes, garages… S'ouvre dans Safari.</small></span>${icon('external')}</a>
+    <p class="muted">Carte communautaire de GTABase.com (site externe). Crée un compte gratuit chez eux pour cocher ce que tu as trouvé directement sur leur carte.</p>
+    <h2>Ou : ta propre carte dans l'app</h2>
+    <p>Rockstar offre la carte officielle de Leonida en téléchargement gratuit. Installe-la ici en deux étapes, elle restera sur ton téléphone.</p>
+    <ol class="howto">
+      <li><b>Télécharge la carte officielle</b><span>Sur la page Rockstar, ouvre « Leonida Map », prends la plus grande taille, puis enregistre l'image dans Photos.</span><a class="btn" href="https://www.rockstargames.com/VI/downloads" target="_blank" rel="noopener">${icon('external')} Ouvrir la page Rockstar</a></li>
+      <li><b>Importe-la</b><span>Choisis l'image depuis Photos ou Fichiers.</span><button class="btn" id="mImport">${icon('upload')} Importer la carte</button></li>
+      <li><b>Marque tes lieux</b><span>Appui long sur la carte (ou bouton +) pour noter un intérieur, un secret ou un objet trouvé. Astuce : dans le jeu, les bâtiments où l'on peut entrer sont d'un bleu plus foncé sur la carte.</span></li>
+    </ol>
   </div></div>`;
+
+// Filtres GTABase vérifiés (URL vues dans nos sources) ; sinon carte générale.
+function gtabaseLink(e) {
+  const f = e.kind === 'treasure' ? 'treasure' : (e.kind === 'vehicle' && e.subcategoryId === 'vehicules--vehicules-remarquables') ? 'standout-vehicle' : null;
+  return `<a class="link ext" href="https://www.gtabase.com/gta-6/map/${f ? `?feature=${f}` : ''}" target="_blank" rel="noopener">Chercher sur la carte GTABase ${icon('external')}</a>`;
+}
+
+const PIN_TYPES = [['lieux--interieurs-accessibles', 'Intérieur accessible', 'home'], ['lieux--secrets-curiosites', 'Secret / curiosité', 'eye'], ['lieux--objets-collectibles', 'Objet / collectible', 'star'], ['lieux--autres', 'Autre', 'map-pin']];
+function addPin(pt) {
+  const el = sheet(`<h2>Marquer ce lieu</h2><form id="pinF" class="form">
+    <label class="fld">Nom<input name="name" required placeholder="ex. Bar avec billard, toit accessible…"></label>
+    <div class="togs">${PIN_TYPES.map(([v, l], i) => `<label class="tog"><input type="radio" name="type" value="${v}" ${i === 0 ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
+    <label class="fld">Note (facultatif)<input name="note"></label>
+    <div class="btns"><button class="btn ghost" type="button" data-close>Annuler</button><button class="btn">${icon('check')} Enregistrer</button></div></form>`);
+  el.querySelector('[name=name]').focus();
+  el.querySelector('#pinF').onsubmit = async ev => {
+    ev.preventDefault();
+    const d = Object.fromEntries(new FormData(ev.target));
+    const id = `perso-${Date.now().toString(36)}`;
+    const e = EN.normalizeImported({ id, titleFr: d.name.trim(), categoryId: 'lieux', subcategoryId: d.type, description: d.note || '', verificationStatus: 'confirmee', sources: ['perso'], kind: 'place', region: S.settings.region || null, coordinates: { x: +pt.x.toFixed(4), y: +pt.y.toFixed(4), userPlaced: true } });
+    await DB.put('overrides', { id, type: 'entry', origin: 'pin', data: e });
+    S.overrides = await DB.getAll('overrides'); rebuild();
+    closeSheet(); S.map?.setMarkers(markerList()); toast('Lieu ajouté');
+  };
+}
 
 function regionList() {
   const st = EN.stats(S.ctx).byRegion;
@@ -403,9 +432,11 @@ function markerList() {
 }
 
 async function mountMap(params) {
+  S.placing = null; S.addMode = false; S.mapPosMode = false;
   const root = $('#mapRoot');
   const img = await DB.get('media', 'map-image');
   if (!img) { $('#mapEmpty').hidden = false; root.hidden = true; $('.map-top').hidden = true; return; }
+  if (!S.settings.mapHintSeen) { hint('Astuce : appui long sur la carte pour marquer un lieu.'); setSetting('mapHintSeen', true, false); setTimeout(() => { const h = $('#mHint'); if (h && !S.placing) h.hidden = true; }, 5000); }
   S.map = new LeonidaMap(root, {
     onMarker: ids => mapPopup(ids),
     onTap: async (pt, long) => {
@@ -414,12 +445,15 @@ async function mountMap(params) {
         const e = S.ctx.byId[S.placing];
         await saveOverride(S.placing, { coordinates: { x: +pt.x.toFixed(4), y: +pt.y.toFixed(4), userPlaced: true } }, e);
         toast('Position enregistrée'); S.placing = null; $('#mHint').hidden = true; S.map.setMarkers(markerList());
-      } else if (S.mapPosMode || long) {
-        await setSetting('mapPosition', pt, false); S.map.setPosition(pt); S.mapPosMode = false; $('#mPos').classList.remove('on'); nearby();
+      } else if (S.mapPosMode) {
+        await setSetting('mapPosition', pt, false); S.map.setPosition(pt); S.mapPosMode = false; $('#mPos').classList.remove('on'); $('#mHint').hidden = true; nearby();
+      } else if (S.addMode || long) {
+        S.addMode = false; $('#mAdd')?.classList.remove('on'); $('#mHint').hidden = true; addPin(pt);
       }
     },
     onViewChange: v => setSetting('mapView', v, false),
   });
+  S.map.captureTaps = () => !!(S.addMode || S.mapPosMode || S.placing);
   S.map.restore(S.settings.mapView);
   await S.map.setImage(URL.createObjectURL(img.blob));
   S.map.setMarkers(markerList()); S.map.setPosition(S.settings.mapPosition);
@@ -539,7 +573,7 @@ async function importEntries() {
 }
 
 // ---------------------------------------------------------------- routeur & liaison
-const NAV = [['home', 'Accueil', 'home'], ['guide', 'Guide', 'book'], ['map', 'Carte', 'map'], ['me', 'Découvertes', 'star'], ['settings', 'Réglages', 'settings']];
+const NAV = [['home', 'Maintenant', 'compass'], ['map', 'Carte', 'map'], ['guide', 'Guide', 'book']];
 function route() {
   const [path, qs] = (location.hash.slice(2) || 'home').split('?');
   const [view, a, b] = path.split('/');
@@ -550,7 +584,7 @@ async function render() {
   closeSheet();
   const r = route();
   const main = $('#main');
-  const tab = { entry: 'guide', now: 'home', sources: 'settings', news: 'settings', admin: 'settings', about: 'settings' }[r.view] || r.view;
+  const tab = { entry: 'guide', now: 'home', me: 'home', settings: 'home', sources: 'home', news: 'home', admin: 'home', about: 'home' }[r.view] || r.view;
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   if (r.view === 'entry') {
     const m = await DB.getAll('media');
@@ -579,8 +613,8 @@ function bind(r) {
       S.query = ev.target.value; clearTimeout(S.qt);
       S.qt = setTimeout(() => { const pos = ev.target.selectionStart; render().then(() => { const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); }); }, 180);
     });
-    on('#sort', 'change', ev => { S.sort = ev.target.value; render(); });
     on('#openFilters', 'click', openFilters);
+    on('#fClear', 'click', () => { S.filters = {}; render(); });
   }
   if (r.view === 'entry') {
     const id = r.a;
@@ -641,14 +675,17 @@ function bind(r) {
   if (r.view === 'news') on('#checkUpd', 'click', checkUpdates);
   if (r.view === 'map') {
     on('#mImport', 'click', async () => { const f = await pickFile('image/*'); if (!f) return; await DB.put('media', { id: 'map-image', blob: f, name: f.name }); render(); });
-    on('#mPos', 'click', ev => { S.mapPosMode = !S.mapPosMode; ev.currentTarget.classList.toggle('on', S.mapPosMode); if (S.mapPosMode) hint('Touche ta position approximative sur la carte'); else $('#mHint').hidden = true; });
-    on('#mNear', 'click', nearby);
-    on('#mLegend', 'click', () => sheet(`<h2>Légende</h2><div class="legend">${S.guide.categories.map(c => `<div class="cat-${c.id}"><span class="lmark demo"></span>${icon(c.icon)} ${esc(c.nameFr)}</div>`).join('')}<div><span class="lmark demo done">✓</span> Terminé</div><div><span class="lmark demo miss"></span> Manquable (anneau rouge)</div><div><span class="lmark demo unv"></span> Non confirmé (pointillés)</div><div><span class="lmark demo me"></span> Ma position</div></div><div class="btns"><button class="btn ghost" id="mReplace">${icon('image')} Remplacer l'image de carte</button><button class="btn" data-close>OK</button></div>`).querySelector('#mReplace').onclick = async () => { const f = await pickFile('image/*'); if (!f) return; await DB.put('media', { id: 'map-image', blob: f, name: f.name }); await setSetting('mapView', null, false); closeSheet(); render(); });
+    on('#mPos', 'click', ev => { S.mapPosMode = !S.mapPosMode; S.addMode = false; ev.currentTarget.classList.toggle('on', S.mapPosMode); if (S.mapPosMode) hint('Touche ta position approximative : je te montre ce qu\'il y a autour'); else $('#mHint').hidden = true; });
+    on('#mAdd', 'click', ev => { S.addMode = !S.addMode; S.mapPosMode = false; ev.currentTarget.classList.toggle('on', S.addMode); if (S.addMode) hint('Touche l\'endroit à marquer'); else $('#mHint').hidden = true; });
     on('#mFilters', 'click', () => {
-      const el = sheet(`<h2>Filtres de carte</h2><label class="fld">Catégorie<select id="mfCat"><option value="">Toutes</option>${S.guide.categories.map(c => `<option value="${c.id}" ${MAP_F.category === c.id ? 'selected' : ''}>${esc(c.nameFr)}</option>`).join('')}</select></label>
+      const el = sheet(`<h2>Carte</h2><label class="fld">Afficher<select id="mfCat"><option value="">Tout</option>${S.guide.categories.map(c => `<option value="${c.id}" ${MAP_F.category === c.id ? 'selected' : ''}>${esc(c.nameFr)}</option>`).join('')}</select></label>
         <div class="togs">${[['hideDone', 'Masquer terminés'], ['missable', 'Manquables'], ['favorites', 'Favoris'], ['unverified', 'Non vérifiés']].map(([k, l]) => `<label class="tog"><input type="checkbox" data-mf="${k}" ${MAP_F[k] ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
-        <p class="muted">${S.guide.entries.filter(e => e.coordinates).length} fiche(s) placée(s) sur ta carte.</p><div class="btns"><button class="btn" data-close>Appliquer</button></div>`, { onClose: () => S.map?.setMarkers(markerList()) });
+        <h3>Légende</h3><div class="legend"><div><span class="lmark demo"></span> Lieu ou découverte (couleur = catégorie)</div><div><span class="lmark demo done">✓</span> Terminé</div><div><span class="lmark demo miss"></span> Manquable</div><div><span class="lmark demo me"></span> Ma position</div></div>
+        <p class="muted">${S.guide.entries.filter(e => e.coordinates).length} lieu(x) sur ta carte.</p>
+        <a class="btn" href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener">${icon('external')} Carte complète GTABase</a><div class="btns"><button class="btn ghost" id="mNear">${icon('compass')} Autour de moi</button><button class="btn ghost" id="mReplace">${icon('image')} Changer la carte</button><button class="btn" data-close>OK</button></div>`, { onClose: () => S.map?.setMarkers(markerList()) });
       el.addEventListener('change', ev => { if (ev.target.dataset.mf) MAP_F[ev.target.dataset.mf] = ev.target.checked; if (ev.target.id === 'mfCat') MAP_F.category = ev.target.value; });
+      el.querySelector('#mNear').onclick = () => { closeSheet(); nearby(); };
+      el.querySelector('#mReplace').onclick = async () => { const f = await pickFile('image/*'); if (!f) return; await DB.put('media', { id: 'map-image', blob: f, name: f.name }); await setSetting('mapView', null, false); closeSheet(); render(); };
     });
     main.querySelectorAll('[data-region]').forEach(b => b.onclick = () => { S.filters = { region: b.dataset.region }; S.query = ''; location.hash = '#/guide'; });
     mountMap(r.params);

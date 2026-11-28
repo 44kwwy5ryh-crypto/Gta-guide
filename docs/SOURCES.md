@@ -1,6 +1,6 @@
 # Inventaire des sources
 
-Vérification : 2026-11-28 · 69 sources · contenu 2026.11.28-1
+Vérification : 2026-11-28 · 72 sources · contenu 2026.11.28-1
 
 Accès : toutes les pages ont été consultées via la recherche web et la lecture de pages publiques. Aucune protection contournée, aucun scraping massif, aucune API privée.
 Fiabilité : *haute* = presse établie ou base de référence (GTABase, PowerPyx) ; *moyenne* = guide spécialisé détaillé ; *faible* = site récent ou peu sourcé, utilisé seulement en complément.
@@ -70,12 +70,15 @@ Fiabilité : *haute* = presse établie ou base de référence (GTABase, PowerPyx
 | [Game8 — Gun Nut SMS-01](https://game8.co/games/GTA-6/archives/639316) | guide | moyenne | 1 |
 | [KeenGamer — liste des armes](https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/) | guide | moyenne | 1 |
 | [ExploreGTA6 — Gun Nut House](https://exploregta6.com/locations/unique-weapon/gun-nut-house) | carte communautaire | faible | 1 |
+| [Gameriv — trouver les bâtiments accessibles via la carte](https://gameriv.com/gta-6-how-to-find-buildings-you-can-enter-using-the-map/) | guide | moyenne | 1 |
 | [TechRadar — date de sortie GTA 6](https://www.techradar.com/gaming/grand-theft-auto-6-delayed-again-but-itll-still-ship-in-2026) | presse | haute | 0 |
 | [Game Rant — missions et chapitres](https://gamerant.com/gta-6-main-story-missions-chapters-list/) | presse | haute | 0 |
 | [Timesaver — liste des missions](https://timesaver.gg/blog/gta-6-missions) | guide | moyenne | 0 |
 | [TheGamer — liste des missions](https://www.thegamer.com/grand-theft-auto-all-story-missions-list-guide/) | presse | haute | 0 |
 | [Push Square — Key Lento](https://www.pushsquare.com/guides/gta-6-key-lento-collectibles-and-secrets-walkthrough) | presse | haute | 0 |
 | [AlcastHQ — véhicules remarquables (281)](https://alcasthq.com/gta-6-standout-vehicles/) | guide | moyenne | 0 |
+| [Mes observations en jeu](None) | personnel | haute | 0 |
+| [Rockstar Games — téléchargements officiels GTA VI (carte de Leonida)](https://www.rockstargames.com/VI/downloads) | officiel | haute | 0 |
 
 ## Sources demandées mais non exploitées
 

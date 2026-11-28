@@ -1,6 +1,6 @@
 // Service worker — hors ligne et mises à jour sans perte de données.
 // Les données personnelles sont dans IndexedDB : ce cache ne contient que l'application et le guide.
-const VERSION = 'leonida-v1.0.0';
+const VERSION = 'leonida-v1.1.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/engine.js', 'js/db.js', 'js/map.js', 'js/icons.js',

@@ -115,7 +115,7 @@ export class LeonidaMap {
       if (this.pointers.size < 2) lastDist = 0;
       if (!moved && start && this.pointers.size === 0) {
         const now = Date.now();
-        const t = start.target.closest?.('.lmark');
+        const t = this.captureTaps?.() ? null : start.target.closest?.('.lmark');
         if (t?.dataset.id) this.onMarker?.([t.dataset.id]);
         else if (t?.dataset.cluster) {
           const ids = t.dataset.cluster.split(',');
