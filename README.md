@@ -10,8 +10,8 @@ Ton guide compagnon personnel de **GTA VI** (PS5, mode histoire), en français. 
 
 | Fonction | État |
 |---|---|
-| 3 onglets (Maintenant, Carte, Guide) ; découvertes et réglages via les icônes en haut de l'accueil | ✅ |
-| 203 fiches sourcées : chapitre 2 complet, 55 trophées, checklist 100 % (35 lignes), manquables, secrets, véhicules, armes | ✅ (voir [couverture](docs/COUVERTURE.md)) |
+| 3 onglets (Maintenant, Catégories, Carte → GTABase) ; découvertes et réglages via les icônes en haut de l'accueil | ✅ |
+| 440 fiches sourcées (91 missions principales, 40 missions secondaires, 100+ armes uniques, secrets, véhicules spéciaux) : chapitre 2 complet, 55 trophées, checklist 100 % (35 lignes), manquables, secrets, véhicules, armes | ✅ (voir [couverture](docs/COUVERTURE.md)) |
 | Statut de fiabilité, sources, date de vérification et divergences sur chaque fiche | ✅ |
 | Terminé / En cours / À faire / Favori / Note / Image perso / Signaler une erreur | ✅ enregistré immédiatement (IndexedDB) |
 | Recherche FR/EN, sans accents, tolérante aux fautes, qui cherche aussi dans les solutions (ex. « 2008 ») | ✅ |

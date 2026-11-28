@@ -4,7 +4,7 @@ import * as EN from './engine.js';
 import { icon } from './icons.js';
 import { LeonidaMap } from './map.js';
 
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => (s ?? '').toString().replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtDate = d => d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
@@ -187,7 +187,7 @@ views.guide = (catId, subId) => {
   const f = { ...S.filters, category: catId || S.filters.category, subcategory: subId };
   const active = S.query || Object.values(S.filters).some(v => Array.isArray(v) ? v.length : v) || catId;
   let body;
-  if (!active) body = catGrid();
+  if (!active) body = `<h1 class="pagetitle">Catégories</h1><div class="maprow"><a class="chip" href="${GTABASE_MAP}" target="_blank" rel="noopener">${icon('map')} Carte détaillée GTABase</a><a class="chip" href="#/map">${icon('map-pin')} Ma carte perso</a></div>` + catGrid();
   else {
     let pool = EN.applyFilters(S.guide.entries, f, ctx);
     pool = S.query ? EN.search(pool, S.query, ctx).map(r => r.e) : EN.sortEntries(pool, S.sort, ctx);
@@ -573,7 +573,8 @@ async function importEntries() {
 }
 
 // ---------------------------------------------------------------- routeur & liaison
-const NAV = [['home', 'Maintenant', 'compass'], ['map', 'Carte', 'map'], ['guide', 'Guide', 'book']];
+const GTABASE_MAP = 'https://www.gtabase.com/gta-6/map/';
+const NAV = [['home', 'Maintenant', 'compass'], ['guide', 'Catégories', 'layers'], ['gtabase', 'Carte', 'map']];
 function route() {
   const [path, qs] = (location.hash.slice(2) || 'home').split('?');
   const [view, a, b] = path.split('/');
@@ -584,7 +585,7 @@ async function render() {
   closeSheet();
   const r = route();
   const main = $('#main');
-  const tab = { entry: 'guide', now: 'home', me: 'home', settings: 'home', sources: 'home', news: 'home', admin: 'home', about: 'home' }[r.view] || r.view;
+  const tab = { entry: 'guide', map: 'guide', now: 'home', me: 'home', settings: 'home', sources: 'home', news: 'home', admin: 'home', about: 'home' }[r.view] || r.view;
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   if (r.view === 'entry') {
     const m = await DB.getAll('media');
@@ -682,7 +683,7 @@ function bind(r) {
         <div class="togs">${[['hideDone', 'Masquer terminés'], ['missable', 'Manquables'], ['favorites', 'Favoris'], ['unverified', 'Non vérifiés']].map(([k, l]) => `<label class="tog"><input type="checkbox" data-mf="${k}" ${MAP_F[k] ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
         <h3>Légende</h3><div class="legend"><div><span class="lmark demo"></span> Lieu ou découverte (couleur = catégorie)</div><div><span class="lmark demo done">✓</span> Terminé</div><div><span class="lmark demo miss"></span> Manquable</div><div><span class="lmark demo me"></span> Ma position</div></div>
         <p class="muted">${S.guide.entries.filter(e => e.coordinates).length} lieu(x) sur ta carte.</p>
-        <a class="btn" href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener">${icon('external')} Carte complète GTABase</a><div class="btns"><button class="btn ghost" id="mNear">${icon('compass')} Autour de moi</button><button class="btn ghost" id="mReplace">${icon('image')} Changer la carte</button><button class="btn" data-close>OK</button></div>`, { onClose: () => S.map?.setMarkers(markerList()) });
+        <a class="btn" href="${GTABASE_MAP}" target="_blank" rel="noopener">${icon('external')} Carte complète GTABase</a><div class="btns"><button class="btn ghost" id="mNear">${icon('compass')} Autour de moi</button><button class="btn ghost" id="mReplace">${icon('image')} Changer la carte</button><button class="btn" data-close>OK</button></div>`, { onClose: () => S.map?.setMarkers(markerList()) });
       el.addEventListener('change', ev => { if (ev.target.dataset.mf) MAP_F[ev.target.dataset.mf] = ev.target.checked; if (ev.target.id === 'mfCat') MAP_F.category = ev.target.value; });
       el.querySelector('#mNear').onclick = () => { closeSheet(); nearby(); };
       el.querySelector('#mReplace').onclick = async () => { const f = await pickFile('image/*'); if (!f) return; await DB.put('media', { id: 'map-image', blob: f, name: f.name }); await setSetting('mapView', null, false); closeSheet(); render(); };
@@ -747,7 +748,9 @@ async function checkUpdates() {
 
 // ---------------------------------------------------------------- démarrage
 async function boot() {
-  $('#nav').innerHTML = NAV.map(([id, l, ic]) => `<a href="#/${id}" data-tab="${id}">${icon(ic)}<span>${l}</span></a>`).join('');
+  $('#nav').innerHTML = NAV.map(([id, l, ic]) => id === 'gtabase'
+    ? `<a href="${GTABASE_MAP}" target="_blank" rel="noopener" data-tab="${id}" aria-label="Carte détaillée GTABase (site externe)">${icon(ic)}<span>${l}</span></a>`
+    : `<a href="#/${id}" data-tab="${id}">${icon(ic)}<span>${l}</span></a>`).join('');
   try {
     S.base = await loadBase();
     await reloadUserData();

@@ -98,17 +98,17 @@ def src(*ids):
 # seule liste par chapitre, à vérifier. Noms officiels anglais ; noms français officiels inconnus.
 CHAPTERS = [
  {"id": "ch1", "number": 1, "titleEn": "Just Like Paradise", "region": "Leonida Keys", "orderVerified": False,
-  "missions": ["Prologue","Gone Fishing","Gear Up","Just a Scratch","Lab Fees","Unwanted Attention","Pipework","Hey Arnold!","Island Dreams","Feng Shui","Coming Home","Buck Me","Clean Up After Donnie","Down to Earth","Clear Skies","Day Release","Swamped","Recalibration","Tourist Trap","Discharge Time"],
-  "note": "22 missions principales selon Game Rant/G2A ; 20 noms recensés ici, ordre à vérifier (les listes divergent)."},
+  "missions": ["Prologue","Gone Fishing","Gear Up","Just a Scratch","Lab Fees","Unwanted Attention","Pipework","Hey Arnold!","Island Dreams","Feng Shui","Coming Home","Buck Me","Clean Up After Donnie","Down to Earth","Clear Skies","Day Release","Swamped","Don Gone","Recalibration","Tourist Trap","Home Sweet Home","Discharge Time"],
+  "note": "22 missions — ordre selon KeenGamer ; les listes divergent légèrement."},
  {"id": "ch2", "number": 2, "titleEn": "Paradise Lost", "region": "Port Gellhorn", "orderVerified": True,
   "missions": ["What's in the Bag?","Ambulance Chaser","Just Moved In","Girls' Trip","Moses","Daily Driver","Slam Dunk","Breakfast Run","Coffee Break","Afternoon Delight","Checking Out"],
   "note": "11 missions principales (+3 optionnelles) — concordant entre GTABites, Game Rant et FinalBoss."},
  {"id": "ch3", "number": 3, "titleEn": "Tits Ass Drug Money", "region": "Vice City", "orderVerified": False,
-  "missions": ["Welcome to Vice City","Dealer's Choice","Meet the Heders","Dubious Provenance","Mami Knows Best","South Leonida Real Estate","Tyrone","Here, Kitty Kitty","Car Service","Top Billing","The Cartel Heist"],
-  "note": "26 missions selon Game Rant ; 11 noms recensés (The Cartel Heist clôt le chapitre d'après la liste de trophées)."},
+  "missions": ["Welcome to Vice City","Dealer's Choice","Meet the Heders","Dubious Provenance","Mami Knows Best","South Leonida Real Estate","Tyrone","Here, Kitty Kitty","Car Service","Top Billing","Boobie Time","First Impressions","Caught Slipping","Crosstown Traffic","Credit Check","Steal the Zorrusso for Randy","Sinfrontera National Bank","Security Expert","Ride or Die","Company Property","The Missing Link","Safe Word","Cooties","Bricked Up","Hidden Charges","The Cartel Heist"],
+  "note": "26 missions — ordre selon GamerTagMythras (Game8, PowerPyx et Outputlag diffèrent légèrement)."},
  {"id": "ch4", "number": 4, "titleEn": "Vice City, Baby", "region": "Vice City", "orderVerified": False,
-  "missions": ["Company Cars","Lawyer Up","Party Hard","Heavy Lifting","Photo/Shoot","Making Gainz","Watch It","Cash Injections","Amateur Hour","Dirty Work","Too Much Baggage","Adventures in Babysitting","Fresh Evidence","Power Play","Child's Play","Headliners","Close Surveillance","Delivery Method","Team Building","Fully Catered","VCIA Takedown","Sunset"],
-  "note": "25 missions selon Game Rant ; 22 noms recensés (TheGamer), ordre à vérifier."},
+  "missions": ["Ocean Beach","Another Life","Company Cars","Lawyer Up","Party Hard","Heavy Lifting","Photo/Shoot","Making Gainz","Watch It","Cash Injections","Amateur Hour","Dirty Work","Too Much Baggage","Adventures in Babysitting","Fresh Evidence","Power Play","Child's Play","Headliners","Close Surveillance","Delivery Method","Team Building","Fully Catered","VCIA Takedown","Sunset","Starting From Zero"],
+  "note": "25 missions — ordre selon KeenGamer."},
  {"id": "ch5", "number": 5, "titleEn": "Top of the World, Ma", "region": "Vice City & Leonida", "orderVerified": False,
   "missions": ["Bird in the Hand","Taking Liberties","VC Baby","Doggie Bag","Operation Savage Glory","Protective Custody","The End of the Road"],
   "note": "7 missions — concordant entre Game Rant et GTABites."},
@@ -131,21 +131,21 @@ def mid(name):
 
 # ---------------------------------------------------------------- catégories
 CATS = [
- ("missions-principales","Missions principales","flag",["Chapitre 2 — Paradise Lost"]),
+ ("missions-principales","Missions principales","flag",["Chapitre 1 — Just Like Paradise","Chapitre 2 — Paradise Lost","Chapitre 3 — Tits Ass Drug Money","Chapitre 4 — Vice City, Baby","Chapitre 5 — Top of the World, Ma"]),
  ("missions-secondaires","Missions secondaires","map-pin",["Port Gellhorn — boulots","Chaînes de missions","Livraisons Moses","Inconnus & excentriques","Tutoriels et tâches"]),
- ("braquages","Braquages & activités criminelles","briefcase",["Opérations de gang","Coffres-forts","Commerces"]),
- ("argent","Argent & économie","dollar",["Objectifs d'argent","Sources de revenus"]),
- ("vehicules","Véhicules","car",["Véhicules remarquables","Véhicules de récompense","Éditions spéciales"]),
- ("armes","Armes & équipements","crosshair",["Armes uniques","Équipements"]),
+ ("mysteres","Secrets & mystères","eye",["OVNI","Cryptides","Lieux secrets & bunkers","Énigmes & codes","Énigmes non résolues","Rumeurs"]),
  ("easter-eggs","Easter eggs & références","sparkles",["Références à la série","Cinéma & séries","Objets inhabituels"]),
- ("mysteres","Mystères & phénomènes","eye",["OVNI","Cryptides","Énigmes non résolues","Rumeurs"]),
- ("aquatique","Exploration aquatique","waves",["Trésors de Kenton"]),
+ ("armes","Armes uniques & légendaires","crosshair",["Armes uniques","Armes à acheter","Armes de mission","Équipements"]),
+ ("vehicules","Véhicules spéciaux","car",["Véhicules remarquables","Véhicules cachés (codes)","Voitures de films","Véhicules de récompense","Éditions spéciales"]),
+ ("braquages","Braquages & activités criminelles","briefcase",["Opérations de gang","Coffres-forts","Commerces"]),
+ ("aquatique","Trésors & plongée","waves",["Trésors de Kenton"]),
  ("collections","Objets à collectionner","layers",["Cartes à collectionner","Magazines & livres","Météorites"]),
- ("proprietes","Propriétés & garages","home",["Planques","Garages"]),
- ("mecaniques","Mécaniques cachées & astuces","cpu",["Commandes","Applications du téléphone","Système de jeu"]),
- ("completion","Checklist 100 %","check-circle",["Histoire & tâches","Exploration & activités","Découvertes"]),
  ("trophees","Trophées PS5","trophy",["Platine & or","Argent","Bronze — histoire","Bronze — activités","Bronze — secrets"]),
  ("manquables","Contenus manquables","alert",["Chapitre 1 (passé)","Avant la fin du chapitre 2","Chapitres suivants"]),
+ ("completion","Checklist 100 %","check-circle",["Histoire & tâches","Exploration & activités","Découvertes"]),
+ ("argent","Argent & économie","dollar",["Objectifs d'argent","Sources de revenus"]),
+ ("proprietes","Propriétés & garages","home",["Planques","Garages"]),
+ ("mecaniques","Mécaniques & astuces","cpu",["Commandes","Applications du téléphone","Système de jeu"]),
  ("lieux","Mes lieux sur la carte","map-pin",["Intérieurs accessibles","Secrets & curiosités","Objets & collectibles","Autres"]),
 ]
 CATEGORIES, SUBCATS = [], []
@@ -248,6 +248,8 @@ E("mp-checking-out", MP, C2, None, "Checking Out",
   completion="Arrivée dans la région suivante et fin du chapitre 2 (trophée caché de fin de chapitre).",
   tips=["Si Vicki n'appelle pas : passer sur Jason, appeler Cal, sauvegarder et relancer le jeu (astuce rapportée, non garantie)."],
   related=["mq-fin-ch2","col-carte-vicki","col-carte-victor"], kind="story")
+
+exec(open(Path(__file__).resolve().parent / "content_extra.py", encoding="utf-8").read())
 
 # lien fiche -> mission décrite ; prérequis = mission précédente
 for e in ENTRIES:
@@ -385,9 +387,7 @@ E("ar-gunnut-house",A,AU,"Gun Nut House : autres armes","Gun Nut House", desc="L
   steps=[{"text":"Lance-roquettes Hauners H-AT dans la baignoire."},{"text":"Mitrailleuse Goodwin LMG 6."},{"text":"Fusil à pompe derrière une valise dans une chambre."}], kind="weapon")
 E("ar-gutterball",A,AU,"Gutterball Moreland 850 (fusil à pompe)","Gutterball Moreland 850", desc="Fusil à pompe unique, l'une des trois valeurs du Kingpin Bowling.", status="confirmee", sources=["finalboss-ch2","theclick-kingpin","gtabase-kingpin"], region=PG, place="Kingpin Bowling, billard au nord-est", chapter=2, mission="Coffee Break", spoiler=1, priority=7, related=["ms-kingpin"], kind="weapon")
 E("ar-killtelligence",A,AU,"Killtelligence SM-69 (fusil)","Killtelligence SM-69", desc="Variante unique offerte par Bret pendant Veteran Hunted.", status="confirmee", sources=["finalboss-ch2","gta6game-ch2"], region="Lummox County", chapter=2, mission="Coffee Break", character="Jason", spoiler=1, priority=5, related=["ms-bret"], kind="weapon")
-E("ar-conspiracist",A,AU,"Bunker du conspirationniste (Type 9, lance-roquettes)","Conspiracist bunker", desc="Bunker d'un survivaliste conspirationniste qui contient des armes.", status="probable", sources=["gta6fg-weap"], region="Vice-Dale County", place="Balsero", kind="weapon")
 E("ar-hawk-morgan",A,"Équipements","Revolvers Hawk & Little Morgan","Hawk & Little Morgan revolvers", desc="Bonus de précommande / Ultimate Edition (numéros de série 291002 pour Lucia, 311006 pour Jason). Le Vintage Vice City Pack ajoute une finition palmiers.", status="probable", sources=["retrobroker-egg","gta6fg-weap"], keywords=["edition","precommande"], kind="weapon")
-E("ar-crab-vf5",A,AU,"VF5 du coffre au crabe (Pelican Valley)","Pelican Valley crab safe VF5", desc="Une rumeur évoque un pistolet-mitrailleur VF5 dans un coffre lié à un crabe à Pelican Valley.", status="rumeur", sources=["retrobroker-egg"], region="Pelican Valley", kind="weapon")
 
 # ===== Mystères
 MY="mysteres"
@@ -539,7 +539,7 @@ TROPHIES = [
  ("tr-paradise-lost","Paradise Lost","Bronze",True,"Terminer le chapitre 1.",None,("Discharge Time",1),True),
  ("tr-tadm","T**s Ass Drug Money","Bronze",True,"Terminer le chapitre 2.",None,("Checking Out",2),True),
  ("tr-vcbaby","Vice City, Baby!","Bronze",True,"Terminer le chapitre 3.",None,("The Cartel Heist",3),True),
- ("tr-topworld","Top Of The World, Ma","Bronze",True,"Terminer le chapitre 4.",None,("Sunset",4),True),
+ ("tr-topworld","Top Of The World, Ma","Bronze",True,"Terminer le chapitre 4.",None,("Starting From Zero",4),True),
  ("tr-trust","Trust","Bronze",True,"Terminer Breakfast Run.","Chapitre 2.",("Breakfast Run",2),True),
  ("tr-break-bank","Break the Bank","Bronze",True,"Terminer The Cartel Heist.","Fin du chapitre 3.",("The Cartel Heist",3),True),
  ("tr-family","Family Matters","Bronze",True,"Terminer Child's Play.","Chapitre 4.",("Child's Play",4),True),
@@ -609,6 +609,8 @@ E("mq-ch1-recap",MQ,"Chapitre 1 (passé)","Manquables du chapitre 1 (récapitula
 E("mq-yago",MQ,"Chapitres suivants","Course chronométrée du chapitre 3","Race Against Yago", desc="Mission à sablier : elle expire. La faire le jour où elle apparaît.", status="probable", sources=["outputlag-miss"], chapter=3, missable=True, missableCond="Expire (icône sablier).", spoiler=1, kind="missable")
 E("mq-felipe",MQ,"Chapitres suivants","Tuyau d'Andrea (chapitre 4)","Bad Driver! (Find Felipe)", desc="Suivre le tuyau d'Andrea à Milport dès son arrivée.", status="a_verifier", sources=["outputlag-miss"], chapter=4, missable=True, missableCond="Peut se fermer au début d'une mission ultérieure du chapitre 4.", spoiler=2, kind="missable")
 E("mq-shayna",MQ,"Chapitres suivants","Appel de Lucia (chapitre 4)","This is a Free Call From…", desc="Répondre et y aller dès l'appel de Lucia.", status="a_verifier", sources=["outputlag-miss"], chapter=4, missable=True, missableCond="Probablement chronométrée.", spoiler=2, kind="missable")
+
+apply_patches()
 
 GUIDE = {
  "schemaVersion": 1,

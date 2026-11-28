@@ -1,11 +1,11 @@
 # Résultats des tests de bout en bout
 
-Date : 2026-11-28T15:55:44.026Z
+Date : 2026-11-28T21:29:56.031Z
 Navigateur : Google Chrome (Chromium) en émulation d'appareils — **pas Safari iOS, pas un vrai iPhone**.
 
 ✅ Démarrage de l'application
 ✅ Initialisation : 37 %, chapitre 2, prochaine = Afternoon Delight, checklist
-✅ Navigation entre les 3 onglets
+✅ Navigation : Maintenant, Catégories, Carte (lien GTABase)
 ✅ Affichage des catégories (15)
 ✅ Recherche tolérante (« kingpin bowlnig »)
 ✅ Ouverture d'une fiche

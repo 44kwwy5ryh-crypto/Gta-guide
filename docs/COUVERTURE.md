@@ -1,26 +1,26 @@
 # Bilan de couverture réelle du contenu
 
-Version 2026.11.28-1 · 204 fiches · vérifiées le 2026-11-28.
+Version 2026.11.28-1 · 440 fiches · vérifiées le 2026-11-28.
 
-Statuts : confirmee 117, probable 76, a_verifier 9, rumeur 2
+Statuts : probable 239, confirmee 193, a_verifier 7, rumeur 1
 
 | Catégorie | Fiches | Confirmées | Probables | À vérifier | Rumeurs | Couverture estimée du jeu |
 |---|---|---|---|---|---|---|
-| Missions principales | 11 | 5 | 6 | 0 | 0 | Ch.2 complet (11/11 fiches). Ch.1, 3, 4, 5 : noms uniquement dans le sélecteur de progression (64/91 noms recensés), pas de fiches. |
-| Missions secondaires | 22 | 5 | 14 | 3 | 0 | Chapitre 2 / Port Gellhorn bien couvert. Autres chapitres et régions : quasi absents. |
+| Missions principales | 91 | 31 | 60 | 0 | 0 | Ch.2 complet (11/11 fiches). Ch.1, 3, 4, 5 : noms uniquement dans le sélecteur de progression (64/91 noms recensés), pas de fiches. |
+| Missions secondaires | 42 | 20 | 20 | 2 | 0 | Chapitre 2 / Port Gellhorn bien couvert. Autres chapitres et régions : quasi absents. |
+| Secrets & mystères | 28 | 5 | 22 | 0 | 1 | OVNI, Skunk Ape, monument, météorite + rumeurs signalées comme telles. |
+| Easter eggs & références | 13 | 1 | 12 | 0 | 0 | Les plus connus (≈ 9). Une source en recense 39. |
+| Armes uniques & légendaires | 111 | 34 | 77 | 0 | 0 | ≈ 7 variantes uniques sur 130 (≈ 5 %). Armes standard : non détaillées. |
+| Véhicules spéciaux | 24 | 2 | 21 | 1 | 0 | 15 véhicules remarquables sur 259 à 281 selon les sources (≈ 6 %). |
 | Braquages & activités criminelles | 5 | 0 | 4 | 1 | 0 | 2 opérations de gang sur 39 ; quelques coffres. Banques (22), prêts sur salaire (7), commerces (91) : non détaillés. |
-| Argent & économie | 1 | 0 | 1 | 0 | 0 | Objectif 15 000 $ couvert. Rentabilité comparée : non documentée. |
-| Véhicules | 17 | 1 | 15 | 1 | 0 | 15 véhicules remarquables sur 259 à 281 selon les sources (≈ 6 %). |
-| Armes & équipements | 7 | 3 | 3 | 0 | 1 | ≈ 7 variantes uniques sur 130 (≈ 5 %). Armes standard : non détaillées. |
-| Easter eggs & références | 9 | 1 | 8 | 0 | 0 | Les plus connus (≈ 9). Une source en recense 39. |
-| Mystères & phénomènes | 7 | 2 | 3 | 1 | 1 | OVNI, Skunk Ape, monument, météorite + rumeurs signalées comme telles. |
-| Exploration aquatique | 4 | 0 | 4 | 0 | 0 | 4 trésors sur 47 (≈ 9 %). |
+| Trésors & plongée | 4 | 0 | 4 | 0 | 0 | 4 trésors sur 47 (≈ 9 %). |
 | Objets à collectionner | 10 | 0 | 10 | 0 | 0 | 9 cartes isolées sur environ 480 (≈ 2 %) ; aucun flamant, magazine ou panier individuel. |
-| Propriétés & garages | 3 | 2 | 1 | 0 | 0 | Planque et garage du chapitre 2, trophée des 8 garages. |
-| Mécaniques cachées & astuces | 11 | 6 | 5 | 0 | 0 | 10 astuces de base. |
-| Checklist 100 % | 35 | 35 | 0 | 0 | 0 | 35/35 lignes de la checklist officielle (100 %). |
 | Trophées PS5 | 55 | 55 | 0 | 0 | 0 | 55/55 (100 %). |
 | Contenus manquables | 7 | 2 | 2 | 3 | 0 | Chapitre 2 couvert en détail ; chapitres 3-4 : 3 éléments signalés. |
+| Checklist 100 % | 35 | 35 | 0 | 0 | 0 | 35/35 lignes de la checklist officielle (100 %). |
+| Argent & économie | 1 | 0 | 1 | 0 | 0 | Objectif 15 000 $ couvert. Rentabilité comparée : non documentée. |
+| Propriétés & garages | 3 | 2 | 1 | 0 | 0 | Planque et garage du chapitre 2, trophée des 8 garages. |
+| Mécaniques & astuces | 11 | 6 | 5 | 0 | 0 | 10 astuces de base. |
 | Mes lieux sur la carte | 0 | 0 | 0 | 0 | 0 |  |
 
 ## Priorités traitées (selon ta demande)

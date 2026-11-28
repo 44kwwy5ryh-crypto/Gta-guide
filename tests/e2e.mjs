@@ -52,8 +52,9 @@ const go = async (page, hash) => { await page.goto(BASE + 'index.html' + hash); 
     assert(t.includes('Jeu 37 %'), '37 %'); assert(t.includes('Afternoon Delight'), 'prochaine mission'); assert(t.includes('Chapitre 2'), 'chapitre');
     assert(await page.locator('.todo').count() >= 5, 'checklist'); assert(t.includes('Avant Checking Out'), 'alerte non-retour');
   });
-  await check('Navigation entre les 3 onglets', async () => {
-    for (const tab of ['guide', 'map', 'home']) {
+  await check('Navigation : Maintenant, Catégories, Carte (lien GTABase)', async () => {
+    assert((await page.locator('#nav a[data-tab=gtabase]').getAttribute('href')).startsWith('https://www.gtabase.com/gta-6/map/'), 'lien carte');
+    for (const tab of ['guide', 'home']) {
       await page.click(`#nav a[data-tab=${tab}]`); await page.waitForTimeout(120);
       assert(await page.locator(`#nav a[data-tab=${tab}].on`).count() === 1, tab);
     }
